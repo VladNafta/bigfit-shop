@@ -1,0 +1,22 @@
+# База даних PostgreSQL для локальної розробки.
+# Запуск: docker compose up -d
+services:
+  db:
+    image: postgres:17
+    container_name: bigfit_db
+    environment:
+      POSTGRES_USER: bigfit
+      POSTGRES_PASSWORD: bigfit
+      POSTGRES_DB: bigfit_development
+    ports:
+      - "5433:5432"
+    volumes:
+      - bigfit_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bigfit"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  bigfit_pgdata:
