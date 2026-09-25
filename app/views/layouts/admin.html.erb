@@ -1,0 +1,24 @@
+<% content_for :content do %>
+  <div class="container my-4">
+    <div class="row g-4">
+      <aside class="col-lg-2">
+        <nav class="admin-nav nav flex-column">
+          <div class="small text-secondary px-3 pt-1 pb-2 fw-bold">АДМІН-ПАНЕЛЬ</div>
+          <%= admin_nav_link "Огляд", admin_root_path %>
+          <%= admin_nav_link "Товари", admin_products_path %>
+          <%= admin_nav_link "Категорії", admin_categories_path %>
+          <%= admin_nav_link "Замовлення", admin_orders_path %>
+          <%= admin_nav_link "Звернення", admin_contact_messages_path %>
+          <%= admin_nav_link "Відгуки", admin_reviews_path %>
+          <%= admin_nav_link "Доставка", admin_delivery_methods_path %>
+          <hr class="my-2">
+          <%= link_to "← До магазину", root_path, class: "nav-link small" %>
+        </nav>
+      </aside>
+      <section class="col-lg-10">
+        <%= yield %>
+      </section>
+    </div>
+  </div>
+<% end %>
+<%= render template: "layouts/application" %>

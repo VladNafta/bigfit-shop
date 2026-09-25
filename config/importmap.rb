@@ -5,3 +5,6 @@ pin "@hotwired/turbo-rails", to: "turbo.min.js"
 pin "@hotwired/stimulus", to: "stimulus.min.js"
 pin "@hotwired/stimulus-loading", to: "stimulus-loading.js"
 pin_all_from "app/javascript/controllers", under: "controllers"
+# Bootstrap 5 та Popper беруться з гема bootstrap (app/assets шляхи гема)
+pin "bootstrap", to: "bootstrap.min.js"
+pin "@popperjs/core", to: "popper.js"

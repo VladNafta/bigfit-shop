@@ -1,0 +1,33 @@
+<footer class="site-footer mt-5 pt-5 pb-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="fs-4 fw-bold text-white mb-2" style="font-family: Unbounded">Big<span style="color:#ff6a4d">Fit</span></div>
+        <p class="small">Одяг та взуття великих розмірів для жінок і чоловіків. Розміри 52–68 (2XL–10XL), взуття 41–50.</p>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6>Покупцям</h6>
+        <ul class="list-unstyled small">
+          <li><%= link_to "Каталог", products_path %></li>
+          <li><%= link_to "Таблиця розмірів", size_guide_path %></li>
+          <li><%= link_to "Доставка і оплата", about_path(anchor: "delivery") %></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3">
+        <h6>Компанія</h6>
+        <ul class="list-unstyled small">
+          <li><%= link_to "Про магазин", about_path %></li>
+          <li><%= link_to "Зворотний зв'язок", new_contact_message_path %></li>
+        </ul>
+      </div>
+      <div class="col-md-3 small">
+        <h6>Контакти</h6>
+        м. Івано-Франківськ, вул. Незалежності, 25<br>
+        +38 (097) 222-33-44<br>
+        hello@bigfit.ua
+      </div>
+    </div>
+    <hr class="border-secondary">
+    <div class="small">© <%= Date.current.year %> BigFit. Навчальний проєкт.</div>
+  </div>
+</footer>

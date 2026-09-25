@@ -1,0 +1,32 @@
+// Панель адміністратора
+
+.admin-nav {
+  background: #fff;
+  border-radius: $border-radius-lg;
+  border: 1px solid rgba($bf-ink, .06);
+  padding: .75rem;
+  .nav-link {
+    color: $bf-ink;
+    border-radius: $border-radius;
+    font-weight: 600;
+    &.active, &:hover { background: rgba($bf-plum, .08); color: $bf-plum; }
+  }
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: $border-radius-lg;
+  border: 1px solid rgba($bf-ink, .06);
+  padding: 1.25rem;
+  .value { font-size: 1.8rem; font-weight: 800; }
+  .label { color: $secondary; font-size: .9rem; }
+}
+
+.admin-table {
+  background: #fff;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  th { background: $bf-sand; font-weight: 700; white-space: nowrap; }
+  td { vertical-align: middle; }
+  img.mini { width: 48px; height: 48px; object-fit: contain; background: $bf-sand; border-radius: .5rem; }
+}

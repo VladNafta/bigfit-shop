@@ -1,0 +1,70 @@
+<div class="container mt-3">
+  <section class="hero p-4 p-lg-5 mb-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="badge bg-light text-dark mb-3">Нова колекція осінь–зима</span>
+        <h1 class="mb-3">Стильний одяг та взуття великих розмірів</h1>
+        <p class="lead mb-4">Сукні, джинси, светри, куртки та взуття, які добре сідають на фігуру. Підберемо розмір за вашими мірками, а обмін протягом 30 днів безкоштовний.</p>
+        <div class="hero-sizes mb-4">
+          <span>52–68</span><span>2XL–10XL</span><span>Взуття 41–50</span><span>Широка колодка</span>
+        </div>
+        <%= link_to "Перейти до каталогу", products_path, class: "btn btn-accent btn-lg me-2" %>
+        <%= link_to "Підібрати розмір", size_guide_path, class: "btn btn-outline-light btn-lg" %>
+      </div>
+      <div class="col-lg-5 text-center">
+        <%= image_tag "hero.svg", class: "img-fluid hero-art", alt: "Колекція BigFit" %>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <div class="section-title">
+      <h2>Категорії</h2>
+      <%= link_to "Усі товари →", products_path %>
+    </div>
+    <div class="row g-3">
+      <% @categories.each do |category| %>
+        <div class="col-6 col-md-4 col-lg-2">
+          <%= link_to products_path(category: category.slug), class: "category-tile text-center" do %>
+            <%= image_tag "categories/#{category.image_name || 'placeholder.svg'}", alt: category.name %>
+            <div class="fw-bold mt-2"><%= category.name %></div>
+            <div class="count"><%= ua_plural(category.products.count(&:active), "товар", "товари", "товарів") %></div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <div class="section-title">
+      <h2>Новинки</h2>
+      <%= link_to "Дивитися всі →", products_path(sort: "new") %>
+    </div>
+    <div class="row g-3">
+      <% @new_products.each do |product| %>
+        <div class="col-6 col-md-4 col-lg-3"><%= render "products/card", product: product %></div>
+      <% end %>
+    </div>
+  </section>
+
+  <% if @sale_products.any? %>
+    <section class="mb-5">
+      <div class="section-title">
+        <h2>Знижки тижня</h2>
+        <%= link_to "Усі знижки →", products_path(sale: 1) %>
+      </div>
+      <div class="row g-3">
+        <% @sale_products.each do |product| %>
+          <div class="col-6 col-md-4 col-lg-3"><%= render "products/card", product: product %></div>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <section class="row g-3">
+    <div class="col-md-3"><div class="benefit"><div class="icon">📏</div><h6 class="fw-bold">Точний розмір</h6><p class="small mb-0">Калькулятор розміру за обхватами та справжні заміри кожної моделі.</p></div></div>
+    <div class="col-md-3"><div class="benefit"><div class="icon">🚚</div><h6 class="fw-bold">Доставка по Україні</h6><p class="small mb-0">Нова пошта, Укрпошта, кур'єр або самовивіз. Від 2500 грн безкоштовно.</p></div></div>
+    <div class="col-md-3"><div class="benefit"><div class="icon">💳</div><h6 class="fw-bold">Зручна оплата</h6><p class="small mb-0">Карткою онлайн або накладеним платежем при отриманні.</p></div></div>
+    <div class="col-md-3"><div class="benefit"><div class="icon">🔄</div><h6 class="fw-bold">Обмін 30 днів</h6><p class="small mb-0">Не підійшов розмір? Обміняємо без зайвих питань.</p></div></div>
+  </section>
+</div>

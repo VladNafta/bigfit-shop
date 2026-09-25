@@ -1,1 +1,45 @@
-// Sassy
+// Головний файл стилів інтернет-магазину BigFit.
+// Спочатку перевизначаємо змінні Bootstrap, потім підключаємо сам Bootstrap
+// і власні модулі зі стилями окремих частин сайту.
+
+// ---- Палітра бренду ----
+$bf-ink: #1e1b2b;        // основний текст, темний фон
+$bf-plum: #5a2d82;       // головний колір бренду
+$bf-coral: #ff6a4d;      // акцент (кнопки «купити», знижки)
+$bf-cream: #faf6f0;      // світлий фон сторінок
+$bf-sand: #efe6da;       // фон карток і блоків
+$bf-mint: #2f9e7a;       // успішні дії
+
+// ---- Змінні Bootstrap ----
+$primary: $bf-plum;
+$secondary: #6c6a75;
+$success: $bf-mint;
+$danger: #d6453d;
+$warning: #f4b740;
+$info: #3d7ec7;
+$light: $bf-cream;
+$dark: $bf-ink;
+
+$body-bg: $bf-cream;
+$body-color: $bf-ink;
+$font-family-sans-serif: "Manrope", "Segoe UI", Roboto, Arial, sans-serif;
+$headings-font-family: "Unbounded", "Manrope", sans-serif;
+$headings-font-weight: 600;
+$border-radius: .75rem;
+$border-radius-lg: 1.25rem;
+$border-radius-sm: .5rem;
+$btn-padding-x: 1.25rem;
+$btn-font-weight: 600;
+$input-btn-focus-color: rgba($bf-plum, .25);
+$link-color: $bf-plum;
+$card-border-color: rgba($bf-ink, .08);
+
+@import "bootstrap";
+
+// ---- Власні модулі ----
+@import "components/layout";
+@import "components/catalog";
+@import "components/product";
+@import "components/cart";
+@import "components/forms";
+@import "components/admin";
