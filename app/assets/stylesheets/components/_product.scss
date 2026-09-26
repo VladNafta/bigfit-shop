@@ -1,0 +1,61 @@
+// Сторінка товару, відгуки, таблиця розмірів
+
+.product-gallery {
+  background: $bf-sand;
+  border-radius: $border-radius-lg;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  img { width: 78%; height: 78%; object-fit: contain; }
+}
+
+.size-picker {
+  input { display: none; }
+  label {
+    min-width: 58px;
+    text-align: center;
+    padding: .5rem .6rem;
+    border: 1px solid rgba($bf-ink, .2);
+    border-radius: .6rem;
+    margin: 0 .4rem .5rem 0;
+    cursor: pointer;
+    font-weight: 700;
+    small { display: block; font-weight: 500; color: $secondary; font-size: .7rem; }
+  }
+  input:checked + label { border-color: $bf-plum; background: rgba($bf-plum, .08); color: $bf-plum; }
+  input:disabled + label { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
+}
+
+.product-price { font-size: 2rem; font-weight: 800; }
+
+.spec-list {
+  dt { color: $secondary; font-weight: 500; }
+  dd { font-weight: 600; }
+}
+
+.review {
+  border-bottom: 1px solid rgba($bf-ink, .08);
+  padding: 1rem 0;
+  &:last-child { border-bottom: 0; }
+  .meta { font-size: .85rem; color: $secondary; }
+}
+
+.star-input {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  input { display: none; }
+  label { font-size: 1.8rem; color: #d8d2c8; cursor: pointer; padding: 0 .1rem; }
+  input:checked ~ label, label:hover, label:hover ~ label { color: $warning; }
+}
+
+.size-table {
+  th { background: $bf-sand; }
+  td, th { text-align: center; vertical-align: middle; }
+}
+
+.calc-result {
+  background: rgba($bf-plum, .07);
+  border-radius: $border-radius;
+  padding: 1rem 1.25rem;
+  .big { font-size: 2rem; font-weight: 800; color: $bf-plum; }
+}

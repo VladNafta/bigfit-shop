@@ -1,14 +1,40 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  root "pages#home"
+  get "about", to: "pages#about"
+  get "size-guide", to: "pages#size_guide", as: :size_guide
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # Реєстрація, вхід, профіль
+  resource :registration, only: %i[new create]
+  resource :session, only: %i[new create destroy]
+  resource :account, only: %i[show update]
+
+  # Каталог і відгуки
+  resources :products, only: %i[index show] do
+    resources :reviews, only: %i[create destroy]
+  end
+
+  # Кошик
+  resource :cart, only: :show
+  resources :cart_items, only: %i[create update destroy]
+
+  # Оформлення замовлення, доставка та оплата
+  resources :orders, only: %i[index show new create] do
+    resource :payment, only: %i[new create]
+  end
+
+  # Зворотний зв'язок
+  resources :contact_messages, only: %i[new create]
+
+  # Панель адміністратора
+  namespace :admin do
+    root "dashboard#index"
+    resources :products, except: :show
+    resources :categories, except: :show
+    resources :orders, only: %i[index show update]
+    resources :contact_messages, only: %i[index show update]
+    resources :reviews, only: %i[index destroy]
+    resources :delivery_methods, only: %i[index edit update]
+  end
+
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end

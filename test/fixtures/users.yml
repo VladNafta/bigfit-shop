@@ -1,0 +1,20 @@
+<% password_digest = BCrypt::Password.create("password") %>
+
+customer:
+  name: Олена Коваль
+  email_address: olena@example.com
+  phone: "+380671112233"
+  role: 0
+  password_digest: <%= password_digest %>
+
+other:
+  name: Андрій Мельничук
+  email_address: andrii@example.com
+  role: 0
+  password_digest: <%= password_digest %>
+
+admin:
+  name: Адміністратор
+  email_address: admin@bigfit.ua
+  role: 1
+  password_digest: <%= password_digest %>

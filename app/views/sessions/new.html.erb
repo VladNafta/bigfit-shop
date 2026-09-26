@@ -1,0 +1,21 @@
+<% content_for :title, "Вхід" %>
+<div class="container">
+  <div class="auth-card">
+    <h1 class="mb-1">Вхід</h1>
+    <p class="text-secondary">Увійдіть, щоб оформлювати замовлення та залишати відгуки.</p>
+    <%= form_with url: session_path do |form| %>
+      <div class="mb-3">
+        <%= form.label :email_address, "Email", class: "form-label" %>
+        <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username",
+                             class: "form-control", placeholder: "name@example.com", value: params[:email_address] %>
+      </div>
+      <div class="mb-3">
+        <%= form.label :password, "Пароль", class: "form-label" %>
+        <%= form.password_field :password, required: true, autocomplete: "current-password",
+                                class: "form-control", maxlength: 72 %>
+      </div>
+      <%= form.submit "Увійти", class: "btn btn-primary w-100" %>
+    <% end %>
+    <p class="text-center mt-3 mb-0">Немає облікового запису? <%= link_to "Зареєструватися", new_registration_path %></p>
+  </div>
+</div>

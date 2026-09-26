@@ -1,0 +1,65 @@
+<% content_for :title, "Таблиця розмірів" %>
+<div class="container">
+  <div class="page-head"><h1>Таблиця розмірів і підбір розміру</h1></div>
+
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="panel" data-controller="size-calculator"
+           data-size-calculator-chart-value="<%= { women: SizeChart.rows('women'), men: SizeChart.rows('men'), shoes: SizeChart::SHOES }.to_json %>">
+        <h2 class="h5">Калькулятор розміру</h2>
+        <p class="small text-secondary">Виміряйте обхвати сантиметровою стрічкою по найширшому місцю і введіть значення.</p>
+        <div class="btn-group w-100 mb-3" role="group">
+          <input type="radio" class="btn-check" name="calc_gender" id="calc_women" value="women" checked data-action="size-calculator#calculate">
+          <label class="btn btn-outline-primary" for="calc_women">Жіночий</label>
+          <input type="radio" class="btn-check" name="calc_gender" id="calc_men" value="men" data-action="size-calculator#calculate">
+          <label class="btn btn-outline-primary" for="calc_men">Чоловічий</label>
+        </div>
+        <div class="row g-2">
+          <div class="col-4"><label class="form-label small">Груди, см</label>
+            <input type="number" class="form-control" data-size-calculator-target="chest" data-action="input->size-calculator#calculate" placeholder="120"></div>
+          <div class="col-4"><label class="form-label small">Талія, см</label>
+            <input type="number" class="form-control" data-size-calculator-target="waist" data-action="input->size-calculator#calculate" placeholder="105"></div>
+          <div class="col-4"><label class="form-label small">Стегна, см</label>
+            <input type="number" class="form-control" data-size-calculator-target="hip" data-action="input->size-calculator#calculate" placeholder="128"></div>
+        </div>
+        <div class="calc-result mt-3" data-size-calculator-target="result">
+          Введіть обхвати, щоб побачити рекомендований розмір.
+        </div>
+        <hr>
+        <label class="form-label small">Довжина стопи, см (для взуття)</label>
+        <input type="number" step="0.1" class="form-control" data-size-calculator-target="foot" data-action="input->size-calculator#calculateShoe" placeholder="29.5">
+        <div class="calc-result mt-2" data-size-calculator-target="shoeResult">Поставте стопу на аркуш паперу й виміряйте від п'ятки до найдовшого пальця.</div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <% { "women" => "Жіночий одяг", "men" => "Чоловічий одяг" }.each do |gender, title| %>
+        <div class="panel mb-4" id="<%= gender == 'women' ? 'clothing' : 'men' %>">
+          <h2 class="h5"><%= title %></h2>
+          <div class="table-responsive">
+            <table class="table table-bordered size-table mb-0">
+              <thead><tr><th>UA</th><th>Міжнар.</th><th>Груди, см</th><th>Талія, см</th><th>Стегна, см</th></tr></thead>
+              <tbody>
+                <% SizeChart.rows(gender).each do |r| %>
+                  <tr><td class="fw-bold"><%= r[:size] %></td><td><%= r[:intl] %></td><td><%= r[:chest] %></td><td><%= r[:waist] %></td><td><%= r[:hip] %></td></tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      <% end %>
+      <div class="panel" id="shoes">
+        <h2 class="h5">Взуття</h2>
+        <div class="table-responsive">
+          <table class="table table-bordered size-table mb-0">
+            <tbody>
+              <tr><th>EU</th><% SizeChart::SHOES.each_key do |s| %><td class="fw-bold"><%= s %></td><% end %></tr>
+              <tr><th>Стопа, см</th><% SizeChart::SHOES.each_value do |l| %><td><%= l %></td><% end %></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-secondary mt-2 mb-0">Більшість моделей мають широку колодку (повнота H) і підходять для широкої стопи та високого підйому.</p>
+      </div>
+    </div>
+  </div>
+</div>

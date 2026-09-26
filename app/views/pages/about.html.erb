@@ -1,0 +1,39 @@
+<% content_for :title, "Про магазин" %>
+<div class="container">
+  <div class="page-head"><h1>Про магазин BigFit</h1></div>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="panel mb-4">
+        <p>BigFit — інтернет-магазин одягу та взуття великих розмірів. Ми підбираємо моделі, у яких великий розмір має правильні пропорції, а не просто збільшені лекала: довша спинка, ширший рукав, еластичні тканини.</p>
+        <p class="mb-0">Розміри одягу — від 52 до 68 (2XL–10XL), взуття — від 41 до 50 з широкою колодкою. Кожну модель ми заміряємо і даємо поради щодо посадки.</p>
+      </div>
+      <div class="panel" id="delivery">
+        <h2 class="h5">Доставка</h2>
+        <table class="table align-middle">
+          <thead><tr><th>Спосіб</th><th>Термін</th><th class="text-end">Вартість</th></tr></thead>
+          <tbody>
+            <% @delivery_methods.each do |dm| %>
+              <tr>
+                <td><strong><%= dm.name %></strong><br><span class="small text-secondary"><%= dm.description %></span></td>
+                <td><%= dm.estimate %></td>
+                <td class="text-end"><%= dm.price.zero? ? "безкоштовно" : money(dm.price) %><%= tag.div("безкоштовно від #{money(dm.free_from)}", class: "small text-success") if dm.free_from %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+        <h2 class="h5 mt-3">Оплата</h2>
+        <ul class="mb-0">
+          <li>Онлайн карткою Visa або Mastercard одразу після оформлення.</li>
+          <li>Накладеним платежем — оплата при отриманні у відділенні.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="panel">
+        <h2 class="h5">Обмін і повернення</h2>
+        <p>Якщо розмір не підійшов, ми безкоштовно обміняємо товар протягом 30 днів. Головне — збережені бирки та товарний вигляд.</p>
+        <%= link_to "Поставити питання", new_contact_message_path(topic: "Обмін і повернення"), class: "btn btn-outline-primary" %>
+      </div>
+    </div>
+  </div>
+</div>

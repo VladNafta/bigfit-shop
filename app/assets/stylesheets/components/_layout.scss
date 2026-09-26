@@ -1,0 +1,137 @@
+// Шапка, підвал, головна сторінка та загальні елементи
+
+.topbar {
+  background: $bf-ink;
+  color: rgba(#fff, .85);
+  font-size: .85rem;
+  a { color: #fff; text-decoration: none; }
+}
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid rgba($bf-ink, .06);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+
+  .navbar-brand {
+    font-family: $headings-font-family;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: $bf-ink;
+    letter-spacing: -.02em;
+    span { color: $bf-coral; }
+  }
+
+  .nav-link {
+    font-weight: 600;
+    color: $bf-ink;
+    &:hover, &.active { color: $bf-plum; }
+  }
+
+  .search-form .form-control {
+    border-radius: 2rem;
+    background: $bf-cream;
+    border-color: transparent;
+    min-width: 260px;
+  }
+}
+
+.cart-link {
+  position: relative;
+  .badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: $bf-coral;
+  }
+}
+
+.btn-accent {
+  @include button-variant($bf-coral, $bf-coral, #fff, darken($bf-coral, 8%), darken($bf-coral, 8%), #fff);
+}
+
+// Головний банер
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba($bf-coral, .35), transparent 45%),
+    linear-gradient(135deg, $bf-plum 0%, darken($bf-plum, 12%) 100%);
+  color: #fff;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  position: relative;
+
+  h1 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.1; }
+  .lead { color: rgba(#fff, .85); }
+  .hero-sizes span {
+    display: inline-block;
+    border: 1px solid rgba(#fff, .4);
+    border-radius: 2rem;
+    padding: .2rem .8rem;
+    margin: 0 .35rem .35rem 0;
+    font-weight: 600;
+    font-size: .9rem;
+  }
+  .hero-art { max-height: 340px; }
+}
+
+.section-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  h2 { margin: 0; font-size: 1.6rem; }
+}
+
+.category-tile {
+  display: block;
+  background: #fff;
+  border-radius: $border-radius-lg;
+  padding: 1.25rem;
+  text-decoration: none;
+  color: $bf-ink;
+  height: 100%;
+  border: 1px solid rgba($bf-ink, .06);
+  transition: transform .15s, box-shadow .15s;
+  img { height: 110px; width: 100%; object-fit: contain; }
+  &:hover { transform: translateY(-3px); box-shadow: 0 .75rem 1.5rem rgba($bf-ink, .08); }
+  .count { color: $secondary; font-size: .85rem; }
+}
+
+.benefit {
+  background: #fff;
+  border-radius: $border-radius-lg;
+  padding: 1.25rem;
+  height: 100%;
+  .icon {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: rgba($bf-plum, .1);
+    color: $bf-plum;
+    display: grid; place-items: center;
+    font-size: 1.3rem;
+    margin-bottom: .75rem;
+  }
+}
+
+.site-footer {
+  background: $bf-ink;
+  color: rgba(#fff, .75);
+  a { color: rgba(#fff, .9); text-decoration: none; &:hover { color: #fff; } }
+  h6 { color: #fff; font-family: $font-family-sans-serif; font-weight: 700; }
+}
+
+.flash-area .alert { border: 0; }
+
+.page-head {
+  padding: 1.5rem 0 1rem;
+  h1 { font-size: 2rem; margin: 0; }
+  .breadcrumb { margin-bottom: .35rem; font-size: .9rem; }
+}
+
+.panel {
+  background: #fff;
+  border-radius: $border-radius-lg;
+  border: 1px solid rgba($bf-ink, .06);
+  padding: 1.5rem;
+}

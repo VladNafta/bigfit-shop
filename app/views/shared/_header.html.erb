@@ -1,0 +1,52 @@
+<div class="topbar py-1">
+  <div class="container d-flex justify-content-between">
+    <span>Безкоштовна доставка від 2500 грн · Обмін розміру протягом 30 днів</span>
+    <span class="d-none d-md-inline"><a href="tel:+380972223344">+38 (097) 222-33-44</a> · щодня 9:00–20:00</span>
+  </div>
+</div>
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <%= link_to root_path, class: "navbar-brand" do %>Big<span>Fit</span><% end %>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto ms-lg-4 gap-lg-2">
+          <li class="nav-item"><%= link_to "Каталог", products_path, class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "Жінкам", products_path(gender: "women"), class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "Чоловікам", products_path(gender: "men"), class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "Взуття", products_path(kind: "shoes"), class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "Таблиця розмірів", size_guide_path, class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "Контакти", new_contact_message_path, class: "nav-link" %></li>
+        </ul>
+        <%= form_with url: products_path, method: :get, class: "search-form d-flex me-lg-3 my-2 my-lg-0", data: { turbo_frame: "_top" } do |f| %>
+          <%= f.search_field :q, value: params[:q], class: "form-control", placeholder: "Пошук товарів…" %>
+        <% end %>
+        <div class="d-flex align-items-center gap-3">
+          <%= link_to cart_path, class: "cart-link btn btn-outline-primary" do %>
+            Кошик
+            <% if current_cart_count.positive? %><span class="badge rounded-pill"><%= current_cart_count %></span><% end %>
+          <% end %>
+          <% if authenticated? %>
+            <div class="dropdown">
+              <button class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown"><%= current_user.name.split.first %></button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><%= link_to "Мій профіль", account_path, class: "dropdown-item" %></li>
+                <li><%= link_to "Мої замовлення", orders_path, class: "dropdown-item" %></li>
+                <% if current_user.admin? %>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><%= link_to "Адмін-панель", admin_root_path, class: "dropdown-item" %></li>
+                <% end %>
+                <li><hr class="dropdown-divider"></li>
+                <li><%= button_to "Вийти", session_path, method: :delete, class: "dropdown-item" %></li>
+              </ul>
+            </div>
+          <% else %>
+            <%= link_to "Увійти", new_session_path, class: "btn btn-primary" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

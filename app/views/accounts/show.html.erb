@@ -1,0 +1,49 @@
+<% content_for :title, "Мій профіль" %>
+<div class="container">
+  <div class="page-head"><h1>Мій профіль</h1></div>
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="panel">
+        <%= form_with model: @user, url: account_path, method: :patch do |f| %>
+          <%= render "shared/errors", object: @user %>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" value="<%= @user.email_address %>" disabled>
+          </div>
+          <div class="mb-3">
+            <%= f.label :name, "Ім'я та прізвище", class: "form-label" %>
+            <%= f.text_field :name, class: "form-control", required: true %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :phone, "Телефон", class: "form-label" %>
+            <%= f.telephone_field :phone, class: "form-control", placeholder: "+380XXXXXXXXX" %>
+          </div>
+          <%= f.submit "Зберегти", class: "btn btn-primary" %>
+        <% end %>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="panel">
+        <h2 class="h5">Останні замовлення</h2>
+        <% orders = @user.orders.recent.limit(5) %>
+        <% if orders.any? %>
+          <table class="table align-middle mb-2">
+            <tbody>
+              <% orders.each do |order| %>
+                <tr>
+                  <td><%= link_to order.number, order_path(order) %></td>
+                  <td><%= l(order.created_at.to_date) %></td>
+                  <td><%= order_status_badge(order) %></td>
+                  <td class="text-end fw-bold"><%= money(order.total) %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+          <%= link_to "Усі замовлення →", orders_path %>
+        <% else %>
+          <p class="text-secondary mb-0">Замовлень поки немає. <%= link_to "Перейти до каталогу", products_path %></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

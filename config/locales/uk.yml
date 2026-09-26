@@ -1,0 +1,56 @@
+# Власні формати дат і назви атрибутів моделей для повідомлень про помилки
+uk:
+  time:
+    formats:
+      short: "%d.%m.%Y %H:%M"
+      long: "%d.%m.%Y о %H:%M"
+  activerecord:
+    models:
+      user: Користувач
+      product: Товар
+      order: Замовлення
+      review: Відгук
+      contact_message: Звернення
+    attributes:
+      user:
+        name: Ім'я
+        email_address: Email
+        phone: Телефон
+        password: Пароль
+        password_confirmation: Підтвердження пароля
+      product:
+        name: Назва
+        slug: Адреса
+        price: Ціна
+        old_price: Стара ціна
+        category: Категорія
+        image: Фото
+      product_size:
+        size: Розмір
+        stock: Залишок
+      product/product_sizes:
+        size: Розмір
+        stock: Залишок
+      cart_item:
+        quantity: Кількість
+      review:
+        rating: Оцінка
+        body: Текст відгуку
+        fit: Посадка
+        user_id: Користувач
+      contact_message:
+        name: Ім'я
+        email: Email
+        topic: Тема
+        body: Повідомлення
+      order:
+        recipient_name: Отримувач
+        phone: Телефон
+        city: Місто
+        address: Адреса
+        delivery_method: Спосіб доставки
+      category:
+        name: Назва
+        slug: Адреса
+      delivery_method:
+        price: Ціна

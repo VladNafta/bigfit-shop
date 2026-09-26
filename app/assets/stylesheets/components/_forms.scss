@@ -1,0 +1,21 @@
+// Форми входу, реєстрації та зворотного зв'язку
+
+.auth-card {
+  max-width: 480px;
+  margin: 2.5rem auto;
+  background: #fff;
+  border-radius: $border-radius-lg;
+  padding: 2rem;
+  border: 1px solid rgba($bf-ink, .06);
+  box-shadow: 0 1rem 2.5rem rgba($bf-ink, .06);
+  h1 { font-size: 1.6rem; }
+}
+
+.form-label { font-weight: 600; }
+
+.form-control, .form-select {
+  border-color: rgba($bf-ink, .18);
+  padding: .6rem .85rem;
+}
+
+.field-error { color: $danger; font-size: .85rem; margin-top: .25rem; }

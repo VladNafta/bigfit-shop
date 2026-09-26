@@ -1,0 +1,62 @@
+// Кошик, оформлення замовлення, оплата
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba($bf-ink, .08);
+  .thumb {
+    background: $bf-sand; border-radius: $border-radius;
+    aspect-ratio: 1; display: grid; place-items: center;
+    img { width: 80%; }
+  }
+  .qty-form { display: inline-flex; gap: .35rem; align-items: center; }
+  .qty-form input { width: 70px; }
+}
+
+.summary {
+  background: #fff;
+  border-radius: $border-radius-lg;
+  border: 1px solid rgba($bf-ink, .06);
+  padding: 1.5rem;
+  position: sticky;
+  top: 90px;
+  .row-line { display: flex; justify-content: space-between; margin-bottom: .5rem; }
+  .total { font-size: 1.35rem; font-weight: 800; border-top: 1px solid rgba($bf-ink, .1); padding-top: .75rem; }
+}
+
+.delivery-option, .payment-option {
+  display: block;
+  border: 1px solid rgba($bf-ink, .15);
+  border-radius: $border-radius;
+  padding: .9rem 1rem;
+  margin-bottom: .6rem;
+  cursor: pointer;
+  background: #fff;
+  .price-tag { float: right; font-weight: 700; }
+  small { color: $secondary; display: block; }
+  &:has(input:checked) { border-color: $bf-plum; box-shadow: 0 0 0 .2rem rgba($bf-plum, .15); }
+}
+
+.card-preview {
+  background: linear-gradient(135deg, $bf-ink, $bf-plum);
+  color: #fff;
+  border-radius: 1rem;
+  padding: 1.4rem;
+  aspect-ratio: 1.6;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: "Courier New", monospace;
+  .number { font-size: 1.3rem; letter-spacing: .12em; }
+}
+
+.order-status {
+  font-weight: 700;
+  &.pending_payment { color: $warning; }
+  &.paid, &.delivered { color: $success; }
+  &.cancelled { color: $danger; }
+}
