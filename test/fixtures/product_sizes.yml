@@ -1,0 +1,17 @@
+dress_56:
+  product: dress
+  size: "56"
+  stock: 3
+  position: 0
+
+dress_58:
+  product: dress
+  size: "58"
+  stock: 0
+  position: 1
+
+sneaker_46:
+  product: sneaker
+  size: "46"
+  stock: 5
+  position: 0

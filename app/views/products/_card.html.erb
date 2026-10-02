@@ -1,0 +1,15 @@
+<div class="product-card">
+  <%= link_to product_path(product), class: "thumb" do %>
+    <%= product_image(product) %>
+    <% if product.on_sale? %><span class="badge badge-sale">−<%= product.discount_percent %>%</span><% end %>
+  <% end %>
+  <div class="body">
+    <div class="brand"><%= product.brand %></div>
+    <%= link_to product.name, product_path(product), class: "title mb-1" %>
+    <div class="sizes mb-2"><%= sizes_line(product) %></div>
+    <div class="mt-auto">
+      <span class="price"><%= money(product.price) %></span>
+      <% if product.on_sale? %><span class="old-price"><%= money(product.old_price) %></span><% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,99 @@
+<% content_for :title, @category&.name || "Каталог" %>
+<div class="container">
+  <div class="page-head">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb">
+      <li class="breadcrumb-item"><%= link_to "Головна", root_path %></li>
+      <li class="breadcrumb-item active">Каталог</li>
+    </ol></nav>
+    <h1><%= @category&.name || (params[:q].present? ? "Пошук: «#{params[:q]}»" : "Каталог товарів") %></h1>
+  </div>
+
+  <div class="row g-4">
+    <aside class="col-lg-3">
+      <%= form_with url: products_path, method: :get, class: "filters", data: { controller: "autosubmit" } do |f| %>
+        <%= f.hidden_field :q, value: params[:q] if params[:q].present? %>
+        <h6 class="mt-0">Для кого</h6>
+        <%= f.select :gender, [ [ "Усі", "" ], [ "Жінкам", "women" ], [ "Чоловікам", "men" ] ], { selected: params[:gender] },
+                     class: "form-select", data: { action: "autosubmit#submit" } %>
+
+        <h6>Тип</h6>
+        <%= f.select :kind, [ [ "Одяг і взуття", "" ], [ "Одяг", "clothing" ], [ "Взуття", "shoes" ] ], { selected: params[:kind] },
+                     class: "form-select", data: { action: "autosubmit#submit" } %>
+
+        <h6>Категорія</h6>
+        <%= f.select :category, [ [ "Усі категорії", "" ] ] + @categories.map { |c| [ c.name, c.slug ] },
+                     { selected: params[:category] }, class: "form-select", data: { action: "autosubmit#submit" } %>
+
+        <h6>Розмір</h6>
+        <div>
+          <% @size_options.each do |size| %>
+            <label class="size-check">
+              <%= check_box_tag "sizes[]", size, Array(params[:sizes]).include?(size), id: "size_#{size}",
+                                data: { action: "autosubmit#submit" } %>
+              <span><%= size %></span>
+            </label>
+          <% end %>
+        </div>
+
+        <h6>Ціна, ₴</h6>
+        <div class="d-flex gap-2">
+          <%= f.number_field :min_price, value: params[:min_price], class: "form-control", placeholder: "від", min: 0 %>
+          <%= f.number_field :max_price, value: params[:max_price], class: "form-control", placeholder: "до", min: 0 %>
+        </div>
+
+        <div class="form-check mt-3">
+          <%= check_box_tag :sale, "1", params[:sale] == "1", class: "form-check-input", data: { action: "autosubmit#submit" } %>
+          <label class="form-check-label" for="sale">Лише зі знижкою</label>
+        </div>
+
+        <%= f.hidden_field :sort, value: params[:sort] %>
+        <div class="d-grid gap-2 mt-3">
+          <%= f.submit "Застосувати", class: "btn btn-primary", name: nil %>
+          <%= link_to "Скинути фільтри", products_path, class: "btn btn-link btn-sm" %>
+        </div>
+      <% end %>
+    </aside>
+
+    <section class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="text-secondary">Знайдено товарів: <strong><%= @total %></strong></span>
+        <div class="dropdown">
+          <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+            Сортування: <%= { "price_asc" => "дешевші", "price_desc" => "дорожчі", "name" => "за назвою" }.fetch(params[:sort], "новинки") %>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><%= link_to "Новинки", products_path(catalog_params(sort: "new", page: nil)), class: "dropdown-item" %></li>
+            <li><%= link_to "Спершу дешевші", products_path(catalog_params(sort: "price_asc", page: nil)), class: "dropdown-item" %></li>
+            <li><%= link_to "Спершу дорожчі", products_path(catalog_params(sort: "price_desc", page: nil)), class: "dropdown-item" %></li>
+            <li><%= link_to "За назвою", products_path(catalog_params(sort: "name", page: nil)), class: "dropdown-item" %></li>
+          </ul>
+        </div>
+      </div>
+
+      <% if @products.any? %>
+        <div class="row g-3">
+          <% @products.each do |product| %>
+            <div class="col-6 col-md-4"><%= render "card", product: product %></div>
+          <% end %>
+        </div>
+        <% if @pages > 1 %>
+          <nav class="d-flex justify-content-center mt-4">
+            <ul class="pagination">
+              <% (1..@pages).each do |p| %>
+                <li class="page-item <%= 'active' if p == @page %>">
+                  <%= link_to p, products_path(catalog_params(page: p)), class: "page-link" %>
+                </li>
+              <% end %>
+            </ul>
+          </nav>
+        <% end %>
+      <% else %>
+        <div class="panel text-center py-5">
+          <h5>Нічого не знайдено</h5>
+          <p class="text-secondary">Спробуйте змінити фільтри або пошуковий запит.</p>
+          <%= link_to "Скинути фільтри", products_path, class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </section>
+  </div>
+</div>

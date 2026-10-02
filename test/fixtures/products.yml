@@ -1,0 +1,29 @@
+dress:
+  category: dresses
+  name: Сукня на запах
+  slug: suknia-na-zapakh
+  brand: Mirella
+  price: 1500
+  old_price: 2000
+  gender: 0
+  color: сливовий
+  image_name: dress-wrap-plum.svg
+  active: true
+
+sneaker:
+  category: sneakers
+  name: Кросівки Comfort Wide
+  slug: krosivky-comfort-wide
+  brand: StepWide
+  price: 2200
+  gender: 1
+  image_name: sneaker-comfort-white.svg
+  active: true
+
+hidden:
+  category: dresses
+  name: Прихована сукня
+  slug: prykhovana-suknia
+  price: 900
+  gender: 0
+  active: false

@@ -1,0 +1,42 @@
+<% content_for :title, "Адмін-панель" %>
+<h1 class="h3 mb-3">Огляд магазину</h1>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-4 col-xl-2"><div class="stat-card"><div class="value"><%= @stats[:products] %></div><div class="label">Товарів</div></div></div>
+  <div class="col-6 col-md-4 col-xl-2"><div class="stat-card"><div class="value"><%= @stats[:orders] %></div><div class="label">Замовлень</div></div></div>
+  <div class="col-6 col-md-4 col-xl-3"><div class="stat-card"><div class="value"><%= money(@stats[:revenue]) %></div><div class="label">Виручка (оплачені)</div></div></div>
+  <div class="col-6 col-md-4 col-xl-2"><div class="stat-card"><div class="value"><%= @stats[:customers] %></div><div class="label">Покупців</div></div></div>
+  <div class="col-6 col-md-4 col-xl-3"><div class="stat-card"><div class="value"><%= @stats[:new_messages] %></div><div class="label">Нових звернень</div></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-xl-7">
+    <h2 class="h5">Останні замовлення</h2>
+    <table class="table admin-table align-middle">
+      <thead><tr><th>Номер</th><th>Покупець</th><th>Статус</th><th class="text-end">Сума</th></tr></thead>
+      <tbody>
+        <% @recent_orders.each do |order| %>
+          <tr>
+            <td><%= link_to order.number, admin_order_path(order) %></td>
+            <td><%= order.user.name %></td>
+            <td><%= order_status_badge(order) %></td>
+            <td class="text-end"><%= money(order.total) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="col-xl-5">
+    <h2 class="h5">Закінчуються на складі</h2>
+    <table class="table admin-table align-middle">
+      <thead><tr><th>Товар</th><th>Розмір</th><th>Залишок</th></tr></thead>
+      <tbody>
+        <% @low_stock.each do |ps| %>
+          <tr>
+            <td><%= link_to ps.product.name, edit_admin_product_path(ps.product) %></td>
+            <td><%= ps.size %></td>
+            <td class="<%= ps.stock.zero? ? 'text-danger fw-bold' : '' %>"><%= ps.stock %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

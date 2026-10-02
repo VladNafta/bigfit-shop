@@ -1,0 +1,25 @@
+<div class="panel" style="max-width: 640px">
+  <%= form_with model: [ :admin, category ] do |f| %>
+    <%= render "shared/errors", object: category %>
+    <div class="mb-3">
+      <%= f.label :name, "Назва", class: "form-label" %>
+      <%= f.text_field :name, class: "form-control", required: true %>
+    </div>
+    <div class="mb-3">
+      <%= f.label :slug, "Адреса в URL (латиниця, цифри, дефіс)", class: "form-label" %>
+      <%= f.text_field :slug, class: "form-control", required: true, pattern: "[a-z0-9-]+" %>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <%= f.label :kind, "Тип", class: "form-label" %>
+        <%= f.select :kind, [ [ "Одяг", "clothing" ], [ "Взуття", "shoes" ] ], {}, class: "form-select" %>
+      </div>
+      <div class="col-md-6 mb-3">
+        <%= f.label :position, "Порядок у меню", class: "form-label" %>
+        <%= f.number_field :position, class: "form-control" %>
+      </div>
+    </div>
+    <%= f.submit "Зберегти", class: "btn btn-primary" %>
+    <%= link_to "Скасувати", admin_categories_path, class: "btn btn-link" %>
+  <% end %>
+</div>

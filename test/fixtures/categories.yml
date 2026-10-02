@@ -1,0 +1,11 @@
+dresses:
+  name: Сукні
+  slug: dresses
+  kind: 0
+  position: 1
+
+sneakers:
+  name: Кросівки
+  slug: sneakers
+  kind: 1
+  position: 2

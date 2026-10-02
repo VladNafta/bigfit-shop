@@ -1,0 +1,129 @@
+<% content_for :title, @product.name %>
+<div class="container">
+  <div class="page-head pb-0">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb">
+      <li class="breadcrumb-item"><%= link_to "Головна", root_path %></li>
+      <li class="breadcrumb-item"><%= link_to "Каталог", products_path %></li>
+      <li class="breadcrumb-item"><%= link_to @product.category.name, products_path(category: @product.category.slug) %></li>
+      <li class="breadcrumb-item active"><%= @product.name %></li>
+    </ol></nav>
+  </div>
+
+  <div class="row g-4 mt-1">
+    <div class="col-lg-6">
+      <div class="product-gallery"><%= product_image(@product) %></div>
+    </div>
+    <div class="col-lg-6">
+      <div class="text-uppercase text-secondary small fw-bold"><%= @product.brand %> · <%= @product.gender_name %></div>
+      <h1 class="h2 mt-1"><%= @product.name %></h1>
+      <% if (avg = @product.average_rating) %>
+        <div class="mb-2"><%= rating_stars(avg) %> <span class="text-secondary small"><%= avg %> · <%= link_to ua_plural(@reviews.size, "відгук", "відгуки", "відгуків"), "#reviews" %></span></div>
+      <% end %>
+      <div class="mb-3">
+        <span class="product-price"><%= money(@product.price) %></span>
+        <% if @product.on_sale? %>
+          <span class="old-price fs-5 text-secondary text-decoration-line-through ms-2"><%= money(@product.old_price) %></span>
+          <span class="badge bg-danger ms-2">−<%= @product.discount_percent %>%</span>
+        <% end %>
+      </div>
+
+      <%= form_with url: cart_items_path, class: "panel mb-3" do |f| %>
+        <div class="d-flex justify-content-between">
+          <span class="fw-bold">Оберіть розмір</span>
+          <%= link_to "Таблиця розмірів", size_guide_path(anchor: @product.category.shoes? ? "shoes" : "clothing"), class: "small" %>
+        </div>
+        <div class="size-picker d-flex flex-wrap mt-2">
+          <% @product.product_sizes.each do |ps| %>
+            <%= radio_button_tag :product_size_id, ps.id, false, id: "ps_#{ps.id}", disabled: ps.stock.zero?, required: true %>
+            <label for="ps_<%= ps.id %>"><%= ps.size %><small><%= ps.stock.zero? ? "немає" : "#{ps.stock} шт." %></small></label>
+          <% end %>
+        </div>
+        <div class="d-flex gap-2 mt-2">
+          <%= number_field_tag :quantity, 1, min: 1, max: 10, class: "form-control", style: "max-width: 90px" %>
+          <%= f.submit @product.in_stock? ? "Додати в кошик" : "Немає в наявності", class: "btn btn-accent flex-grow-1",
+                       disabled: !@product.in_stock? %>
+        </div>
+      <% end %>
+
+      <dl class="row spec-list mb-3">
+        <dt class="col-5">Категорія</dt><dd class="col-7"><%= @product.category.name %></dd>
+        <dt class="col-5">Колір</dt><dd class="col-7"><%= @product.color %></dd>
+        <dt class="col-5">Склад</dt><dd class="col-7"><%= @product.material %></dd>
+        <dt class="col-5">Артикул</dt><dd class="col-7">BF-<%= @product.id.to_s.rjust(5, "0") %></dd>
+      </dl>
+      <p><%= simple_format(@product.description) %></p>
+      <div class="small text-secondary">🚚 Доставка 1–3 дні · 🔄 Обмін розміру 30 днів · 💳 Оплата карткою або при отриманні</div>
+    </div>
+  </div>
+
+  <section id="reviews" class="row g-4 mt-4">
+    <div class="col-lg-7">
+      <div class="panel">
+        <h2 class="h4">Відгуки покупців <span class="text-secondary fs-6">(<%= @reviews.size %>)</span></h2>
+        <% if @reviews.any? %>
+          <% @reviews.each do |review| %>
+            <div class="review">
+              <div class="d-flex justify-content-between">
+                <strong><%= review.user.name %></strong>
+                <%= rating_stars(review.rating) %>
+              </div>
+              <div class="meta mb-1">
+                <%= ua_date(review.created_at) %>
+                <% if review.fit.present? %> · Розмір: <%= review.fit_name.downcase %><% end %>
+              </div>
+              <p class="mb-1"><%= review.body %></p>
+              <% if current_user && (review.user == current_user || current_user.admin?) %>
+                <%= button_to "Видалити", product_review_path(@product, review), method: :delete,
+                              class: "btn btn-link btn-sm text-danger p-0", form: { data: { turbo_confirm: "Видалити відгук?" } } %>
+              <% end %>
+            </div>
+          <% end %>
+        <% else %>
+          <p class="text-secondary mb-0">Відгуків ще немає. Будьте першим!</p>
+        <% end %>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="panel">
+        <h3 class="h5">Залишити відгук</h3>
+        <% if !authenticated? %>
+          <p class="text-secondary"><%= link_to "Увійдіть", new_session_path %> або <%= link_to "зареєструйтесь", new_registration_path %>, щоб залишити відгук.</p>
+        <% elsif @user_review %>
+          <p class="text-secondary mb-0">Ви вже залишили відгук на цей товар. Дякуємо!</p>
+        <% else %>
+          <%= form_with model: [ @product, @review ] do |f| %>
+            <div class="mb-2">
+              <div class="star-input">
+                <% 5.downto(1) do |i| %>
+                  <%= f.radio_button :rating, i, id: "star#{i}", required: true %>
+                  <label for="star<%= i %>" title="<%= i %>">★</label>
+                <% end %>
+              </div>
+            </div>
+            <div class="mb-2">
+              <%= f.label :fit, "Як сів розмір?", class: "form-label" %>
+              <%= f.select :fit, Review::FITS.invert, { include_blank: "Не вказувати" }, class: "form-select" %>
+            </div>
+            <div class="mb-3">
+              <%= f.label :body, "Ваш відгук", class: "form-label" %>
+              <%= f.text_area :body, rows: 4, class: "form-control", required: true, minlength: 10,
+                              placeholder: "Розкажіть про якість, посадку, тканину…" %>
+            </div>
+            <%= f.submit "Надіслати відгук", class: "btn btn-primary" %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <% if @related.any? %>
+    <section class="mt-5">
+      <div class="section-title"><h2>Схожі товари</h2></div>
+      <div class="row g-3">
+        <% @related.each do |product| %>
+          <div class="col-6 col-lg-3"><%= render "card", product: product %></div>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+</div>
