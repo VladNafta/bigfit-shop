@@ -1,0 +1,82 @@
+<%= form_with model: [ :admin, product ] do |f| %>
+  <%= render "shared/errors", object: product %>
+  <div class="row g-4">
+    <div class="col-xl-8">
+      <div class="panel">
+        <div class="row g-3">
+          <div class="col-md-8">
+            <%= f.label :name, "Назва товару", class: "form-label" %>
+            <%= f.text_field :name, class: "form-control", required: true %>
+          </div>
+          <div class="col-md-4">
+            <%= f.label :brand, "Бренд", class: "form-label" %>
+            <%= f.text_field :brand, class: "form-control" %>
+          </div>
+          <div class="col-md-4">
+            <%= f.label :category_id, "Категорія", class: "form-label" %>
+            <%= f.collection_select :category_id, Category.ordered, :id, :name, { prompt: "Оберіть" }, class: "form-select", required: true %>
+          </div>
+          <div class="col-md-4">
+            <%= f.label :gender, "Для кого", class: "form-label" %>
+            <%= f.select :gender, Product::GENDER_NAMES.invert, {}, class: "form-select" %>
+          </div>
+          <div class="col-md-2">
+            <%= f.label :price, "Ціна, ₴", class: "form-label" %>
+            <%= f.number_field :price, class: "form-control", step: 1, min: 1, required: true %>
+          </div>
+          <div class="col-md-2">
+            <%= f.label :old_price, "Стара ціна", class: "form-label" %>
+            <%= f.number_field :old_price, class: "form-control", step: 1, min: 1 %>
+          </div>
+          <div class="col-md-6">
+            <%= f.label :color, "Колір", class: "form-label" %>
+            <%= f.text_field :color, class: "form-control" %>
+          </div>
+          <div class="col-md-6">
+            <%= f.label :material, "Склад тканини / матеріал", class: "form-label" %>
+            <%= f.text_field :material, class: "form-control" %>
+          </div>
+          <div class="col-12">
+            <%= f.label :description, "Опис", class: "form-label" %>
+            <%= f.text_area :description, rows: 5, class: "form-control" %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-4">
+      <div class="panel mb-4">
+        <%= f.label :image, "Фото товару", class: "form-label" %>
+        <div class="product-gallery mb-2" style="aspect-ratio: 4/3"><%= product_image(product) if product.persisted? || product.image.attached? %></div>
+        <%= f.file_field :image, accept: "image/png,image/jpeg,image/webp", class: "form-control" %>
+        <div class="form-text">PNG, JPEG або WEBP до 5 МБ</div>
+        <div class="form-check mt-3">
+          <%= f.check_box :active, class: "form-check-input" %>
+          <%= f.label :active, "Показувати в каталозі", class: "form-check-label" %>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 class="h6 fw-bold">Розміри та залишки</h2>
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>Розмір</th><th>Залишок</th><th class="text-center">Видалити</th></tr></thead>
+          <tbody>
+            <%= f.fields_for :product_sizes do |sf| %>
+              <tr>
+                <td><%= sf.text_field :size, class: "form-control form-control-sm" %></td>
+                <td><%= sf.number_field :stock, class: "form-control form-control-sm", min: 0 %></td>
+                <td class="text-center">
+                  <%= sf.hidden_field :position %>
+                  <%= sf.check_box :_destroy, class: "form-check-input" if sf.object.persisted? %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+        <div class="form-text">Порожні рядки не зберігаються.</div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-3">
+    <%= f.submit product.persisted? ? "Зберегти зміни" : "Додати товар", class: "btn btn-primary btn-lg" %>
+    <%= link_to "Скасувати", admin_products_path, class: "btn btn-link" %>
+  </div>
+<% end %>

@@ -1,0 +1,33 @@
+<% content_for :title, "Товари" %>
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <h1 class="h3 mb-0">Товари <span class="text-secondary fs-6">(<%= @products.size %>)</span></h1>
+  <div class="d-flex gap-2">
+    <%= form_with url: admin_products_path, method: :get, class: "d-flex" do |f| %>
+      <%= f.search_field :q, value: params[:q], class: "form-control", placeholder: "Пошук…" %>
+    <% end %>
+    <%= link_to "+ Додати товар", new_admin_product_path, class: "btn btn-accent" %>
+  </div>
+</div>
+<div class="table-responsive">
+  <table class="table admin-table align-middle">
+    <thead><tr><th></th><th>Назва</th><th>Категорія</th><th>Для кого</th><th>Ціна</th><th>Розміри (залишок)</th><th>Статус</th><th></th></tr></thead>
+    <tbody>
+      <% @products.each do |product| %>
+        <tr>
+          <td><%= product_image(product, class: "mini") %></td>
+          <td><strong><%= product.name %></strong><div class="small text-secondary"><%= product.brand %></div></td>
+          <td><%= product.category.name %></td>
+          <td><%= product.gender_name %></td>
+          <td class="text-nowrap"><%= money(product.price) %><% if product.on_sale? %><div class="small text-secondary text-decoration-line-through"><%= money(product.old_price) %></div><% end %></td>
+          <td class="small"><%= product.product_sizes.map { |s| "#{s.size} (#{s.stock})" }.join(", ") %></td>
+          <td><%= product.active? ? tag.span("у каталозі", class: "badge bg-success") : tag.span("приховано", class: "badge bg-secondary") %></td>
+          <td class="text-nowrap">
+            <%= link_to "Змінити", edit_admin_product_path(product), class: "btn btn-sm btn-outline-primary" %>
+            <%= button_to "Видалити", admin_product_path(product), method: :delete, class: "btn btn-sm btn-outline-danger",
+                          form: { class: "d-inline", data: { turbo_confirm: "Видалити товар «#{product.name}»?" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,6 @@
+<% content_for :title, "Редагування товару" %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0"><%= @product.name %></h1>
+  <%= link_to "Переглянути в магазині ↗", product_path(@product), target: "_blank" if @product.active? %>
+</div>
+<%= render "form", product: @product %>
