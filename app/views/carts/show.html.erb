@@ -1,0 +1,51 @@
+<% content_for :title, "Кошик" %>
+<div class="container">
+  <div class="page-head"><h1>Кошик</h1></div>
+  <% if @items.any? %>
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="panel py-2">
+          <% @items.each do |item| %>
+            <div class="cart-item">
+              <%= link_to product_path(item.product), class: "thumb" do %><%= product_image(item.product) %><% end %>
+              <div>
+                <%= link_to item.product.name, product_path(item.product), class: "fw-bold text-decoration-none text-dark" %>
+                <div class="small text-secondary">Розмір: <strong><%= item.product_size.size %></strong> · <%= money(item.product.price) %> / шт. · в наявності <%= item.product_size.stock %></div>
+                <div class="d-flex gap-3 align-items-center mt-2">
+                  <%= form_with url: cart_item_path(item), method: :patch, class: "qty-form" do |f| %>
+                    <%= f.number_field :quantity, value: item.quantity, min: 1, max: item.product_size.stock, class: "form-control form-control-sm" %>
+                    <%= f.submit "Оновити", class: "btn btn-sm btn-outline-secondary" %>
+                  <% end %>
+                  <%= button_to "Видалити", cart_item_path(item), method: :delete, class: "btn btn-sm btn-link text-danger" %>
+                </div>
+              </div>
+              <div class="fw-bold fs-5 text-end"><%= money(item.subtotal) %></div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="summary">
+          <h2 class="h5 mb-3">Разом</h2>
+          <div class="row-line"><span>Товарів</span><span><%= @cart.items_count %> шт.</span></div>
+          <div class="row-line"><span>Сума</span><span><%= money(@cart.total) %></span></div>
+          <div class="row-line text-secondary small"><span>Доставка</span><span>розраховується далі</span></div>
+          <% if @cart.total < 2500 %>
+            <div class="alert alert-light small py-2">Додайте товарів ще на <strong><%= money(2500 - @cart.total) %></strong> — і доставка Новою поштою буде безкоштовною.</div>
+          <% end %>
+          <div class="row-line total"><span>До сплати</span><span><%= money(@cart.total) %></span></div>
+          <%= link_to "Оформити замовлення", new_order_path, class: "btn btn-accent w-100 btn-lg mt-2" %>
+          <% unless authenticated? %>
+            <p class="small text-secondary mt-2 mb-0">Для оформлення потрібно увійти або зареєструватися — товари в кошику збережуться.</p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% else %>
+    <div class="panel text-center py-5">
+      <h5>Кошик порожній</h5>
+      <p class="text-secondary">Перегляньте каталог — у нас є одяг і взуття великих розмірів на будь-який сезон.</p>
+      <%= link_to "До каталогу", products_path, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>
