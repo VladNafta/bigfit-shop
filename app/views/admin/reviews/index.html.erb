@@ -1,0 +1,18 @@
+<% content_for :title, "Відгуки" %>
+<h1 class="h3 mb-3">Відгуки покупців</h1>
+<table class="table admin-table align-middle">
+  <thead><tr><th>Дата</th><th>Товар</th><th>Автор</th><th>Оцінка</th><th>Відгук</th><th></th></tr></thead>
+  <tbody>
+    <% @reviews.each do |r| %>
+      <tr>
+        <td class="small text-nowrap"><%= l(r.created_at.to_date) %></td>
+        <td><%= link_to r.product.name, product_path(r.product) %></td>
+        <td><%= r.user.name %></td>
+        <td><%= rating_stars(r.rating) %></td>
+        <td class="small"><%= truncate(r.body, length: 100) %></td>
+        <td><%= button_to "Видалити", admin_review_path(r), method: :delete, class: "btn btn-sm btn-outline-danger",
+                          form: { data: { turbo_confirm: "Видалити відгук?" } } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
