@@ -1,0 +1,27 @@
+<% content_for :title, "Звернення" %>
+<h1 class="h3 mb-3">Звернення: <%= @message.topic %></h1>
+<div class="row g-4">
+  <div class="col-xl-7">
+    <div class="panel mb-4">
+      <div class="d-flex justify-content-between mb-2">
+        <strong><%= @message.name %></strong>
+        <span class="text-secondary small"><%= l(@message.created_at, format: :long) %></span>
+      </div>
+      <div class="small text-secondary mb-3"><%= @message.email %><%= " · #{@message.phone}" if @message.phone.present? %></div>
+      <p class="mb-0"><%= simple_format(@message.body) %></p>
+    </div>
+    <div class="panel">
+      <% if @message.answered? %>
+        <h2 class="h6 fw-bold">Відповідь (<%= l(@message.replied_at, format: :short) %>)</h2>
+        <p class="mb-0"><%= @message.reply %></p>
+      <% else %>
+        <%= form_with model: [ :admin, @message ] do |f| %>
+          <%= f.label :reply, "Відповідь покупцю", class: "form-label" %>
+          <%= f.text_area :reply, rows: 5, class: "form-control", required: true %>
+          <%= f.submit "Надіслати відповідь", class: "btn btn-primary mt-3" %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>
+<%= link_to "← До списку звернень", admin_contact_messages_path, class: "d-inline-block mt-3" %>

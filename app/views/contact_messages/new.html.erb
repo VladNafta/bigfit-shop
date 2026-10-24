@@ -1,0 +1,65 @@
+<% content_for :title, "Зворотний зв'язок" %>
+<div class="container">
+  <div class="page-head"><h1>Зворотний зв'язок</h1></div>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="panel">
+        <p class="text-secondary">Маєте питання щодо розміру, замовлення чи обміну? Напишіть нам — відповімо протягом робочого дня.</p>
+        <%= form_with model: @message do |f| %>
+          <%= render "shared/errors", object: @message %>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <%= f.label :name, "Ваше ім'я", class: "form-label" %>
+              <%= f.text_field :name, class: "form-control", required: true %>
+            </div>
+            <div class="col-md-6">
+              <%= f.label :email, "Email", class: "form-label" %>
+              <%= f.email_field :email, class: "form-control", required: true %>
+            </div>
+            <div class="col-md-6">
+              <%= f.label :phone, "Телефон (необов'язково)", class: "form-label" %>
+              <%= f.telephone_field :phone, class: "form-control" %>
+            </div>
+            <div class="col-md-6">
+              <%= f.label :topic, "Тема", class: "form-label" %>
+              <%= f.select :topic, ContactMessage::TOPICS, { include_blank: "Оберіть тему" }, class: "form-select", required: true %>
+            </div>
+            <div class="col-12">
+              <%= f.label :body, "Повідомлення", class: "form-label" %>
+              <%= f.text_area :body, rows: 5, class: "form-control", required: true, minlength: 10,
+                              placeholder: "Наприклад: мій обхват грудей 128 см, який розмір светра обрати?" %>
+            </div>
+          </div>
+          <%= f.submit "Надіслати", class: "btn btn-primary mt-3" %>
+        <% end %>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="panel mb-4">
+        <h2 class="h5">Контакти</h2>
+        <p class="mb-1">📍 м. Івано-Франківськ, вул. Незалежності, 25</p>
+        <p class="mb-1">📞 +38 (097) 222-33-44</p>
+        <p class="mb-1">✉️ hello@bigfit.ua</p>
+        <p class="mb-0 text-secondary small">Щодня з 9:00 до 20:00</p>
+      </div>
+      <% if @my_messages.any? %>
+        <div class="panel">
+          <h2 class="h5">Мої звернення</h2>
+          <% @my_messages.each do |m| %>
+            <div class="review">
+              <div class="d-flex justify-content-between">
+                <strong><%= m.topic %></strong>
+                <span class="badge <%= m.answered? ? 'bg-success' : 'bg-secondary' %>"><%= m.answered? ? "є відповідь" : "на розгляді" %></span>
+              </div>
+              <div class="small text-secondary"><%= l(m.created_at, format: :short) %></div>
+              <p class="small mb-1"><%= truncate(m.body, length: 120) %></p>
+              <% if m.reply.present? %>
+                <div class="small bg-light rounded p-2"><strong>Відповідь:</strong> <%= m.reply %></div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
