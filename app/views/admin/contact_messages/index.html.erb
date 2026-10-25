@@ -1,0 +1,22 @@
+<% content_for :title, "Звернення" %>
+<h1 class="h3 mb-3">Звернення покупців</h1>
+<div class="mb-3 d-flex gap-2">
+  <%= link_to "Усі", admin_contact_messages_path, class: "btn btn-sm #{params[:status].blank? ? 'btn-primary' : 'btn-outline-primary'}" %>
+  <%= link_to "Нові", admin_contact_messages_path(status: "fresh"), class: "btn btn-sm #{params[:status] == 'fresh' ? 'btn-primary' : 'btn-outline-primary'}" %>
+  <%= link_to "З відповіддю", admin_contact_messages_path(status: "answered"), class: "btn btn-sm #{params[:status] == 'answered' ? 'btn-primary' : 'btn-outline-primary'}" %>
+</div>
+<table class="table admin-table align-middle">
+  <thead><tr><th>Дата</th><th>Від кого</th><th>Тема</th><th>Повідомлення</th><th>Статус</th><th></th></tr></thead>
+  <tbody>
+    <% @messages.each do |m| %>
+      <tr>
+        <td class="small text-nowrap"><%= l(m.created_at, format: :short) %></td>
+        <td><%= m.name %><div class="small text-secondary"><%= m.email %></div></td>
+        <td><%= m.topic %></td>
+        <td class="small"><%= truncate(m.body, length: 80) %></td>
+        <td><%= m.answered? ? tag.span("відповіли", class: "badge bg-success") : tag.span("нове", class: "badge bg-warning text-dark") %></td>
+        <td><%= link_to(m.answered? ? "Переглянути" : "Відповісти", admin_contact_message_path(m), class: "btn btn-sm btn-outline-primary") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
