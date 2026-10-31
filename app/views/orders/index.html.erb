@@ -1,0 +1,28 @@
+<% content_for :title, "Мої замовлення" %>
+<div class="container">
+  <div class="page-head"><h1>Мої замовлення</h1></div>
+  <% if @orders.any? %>
+    <div class="panel p-0 overflow-hidden">
+      <table class="table admin-table align-middle mb-0">
+        <thead><tr><th>Номер</th><th>Дата</th><th>Доставка</th><th>Оплата</th><th>Статус</th><th class="text-end">Сума</th></tr></thead>
+        <tbody>
+          <% @orders.each do |order| %>
+            <tr>
+              <td><%= link_to order.number, order_path(order), class: "fw-bold" %></td>
+              <td><%= l(order.created_at, format: :short) %></td>
+              <td><%= order.delivery_method.name %></td>
+              <td><%= order.payment_name %></td>
+              <td><%= order_status_badge(order) %></td>
+              <td class="text-end fw-bold"><%= money(order.total) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="panel text-center py-5">
+      <h5>Ви ще не робили замовлень</h5>
+      <%= link_to "До каталогу", products_path, class: "btn btn-primary mt-2" %>
+    </div>
+  <% end %>
+</div>

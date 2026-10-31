@@ -1,0 +1,87 @@
+<% content_for :title, "Оформлення замовлення" %>
+<div class="container">
+  <div class="page-head"><h1>Оформлення замовлення</h1></div>
+  <%= form_with model: @order, data: { controller: "delivery", delivery_items_total_value: @cart_total.to_f } do |f| %>
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <%= render "shared/errors", object: @order %>
+
+        <div class="panel mb-4">
+          <h2 class="h5 mb-3">1. Отримувач</h2>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <%= f.label :recipient_name, "Ім'я та прізвище", class: "form-label" %>
+              <%= f.text_field :recipient_name, class: "form-control", required: true %>
+            </div>
+            <div class="col-md-6">
+              <%= f.label :phone, "Телефон", class: "form-label" %>
+              <%= f.telephone_field :phone, class: "form-control", required: true, placeholder: "+380XXXXXXXXX" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel mb-4">
+          <h2 class="h5 mb-3">2. Доставка</h2>
+          <% @delivery_methods.each do |dm| %>
+            <label class="delivery-option">
+              <%= f.radio_button :delivery_method_id, dm.id, required: true,
+                    data: { action: "delivery#change", price: dm.price.to_f, free_from: dm.free_from&.to_f,
+                            address_type: dm.address_type, address_label: dm.address_label } %>
+              <strong class="ms-1"><%= dm.name %></strong>
+              <span class="price-tag">
+                <% if dm.free_from && @cart_total >= dm.free_from %>безкоштовно<% elsif dm.price.zero? %>безкоштовно<% else %><%= money(dm.price) %><% end %>
+              </span>
+              <small><%= dm.description %> · <%= dm.estimate %><%= " · безкоштовно від #{money(dm.free_from)}" if dm.free_from %></small>
+            </label>
+          <% end %>
+          <div class="row g-3 mt-1">
+            <div class="col-md-5">
+              <%= f.label :city, "Місто", class: "form-label" %>
+              <%= f.text_field :city, class: "form-control", required: true, list: "cities", data: { delivery_target: "city" } %>
+              <datalist id="cities">
+                <% %w[Київ Львів Івано-Франківськ Одеса Харків Дніпро Тернопіль Чернівці Ужгород Вінниця Луцьк Рівне].each do |c| %>
+                  <option value="<%= c %>"></option>
+                <% end %>
+              </datalist>
+            </div>
+            <div class="col-md-7">
+              <%= f.label :address, "Номер відділення або поштомату", class: "form-label", data: { delivery_target: "addressLabel" } %>
+              <%= f.text_field :address, class: "form-control", required: true, data: { delivery_target: "address" } %>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel mb-4">
+          <h2 class="h5 mb-3">3. Оплата</h2>
+          <label class="payment-option">
+            <%= f.radio_button :payment_method, "card" %> <strong class="ms-1">Онлайн карткою Visa / Mastercard</strong>
+            <small>Оплата одразу після оформлення на захищеній сторінці</small>
+          </label>
+          <label class="payment-option">
+            <%= f.radio_button :payment_method, "cash_on_delivery" %> <strong class="ms-1">Накладений платіж</strong>
+            <small>Оплата готівкою або карткою при отриманні у відділенні</small>
+          </label>
+          <%= f.label :comment, "Коментар до замовлення", class: "form-label mt-2" %>
+          <%= f.text_area :comment, rows: 2, class: "form-control", placeholder: "Наприклад: зателефонуйте перед відправкою" %>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="summary">
+          <h2 class="h5 mb-3">Ваше замовлення</h2>
+          <% current_cart.cart_items.includes(product_size: :product).each do |item| %>
+            <div class="row-line small">
+              <span><%= item.product.name %> (<%= item.product_size.size %>) × <%= item.quantity %></span>
+              <span class="text-nowrap ms-2"><%= money(item.subtotal) %></span>
+            </div>
+          <% end %>
+          <hr>
+          <div class="row-line"><span>Товари</span><span><%= money(@cart_total) %></span></div>
+          <div class="row-line"><span>Доставка</span><span data-delivery-target="cost">—</span></div>
+          <div class="row-line total"><span>Разом</span><span data-delivery-target="total"><%= money(@cart_total) %></span></div>
+          <%= f.submit "Підтвердити замовлення", class: "btn btn-accent btn-lg w-100 mt-2" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

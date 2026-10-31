@@ -1,0 +1,18 @@
+<% content_for :title, "Доставка" %>
+<h1 class="h3 mb-3">Способи доставки</h1>
+<table class="table admin-table align-middle">
+  <thead><tr><th>Назва</th><th>Тип адреси</th><th>Термін</th><th>Ціна</th><th>Безкоштовно від</th><th>Активний</th><th></th></tr></thead>
+  <tbody>
+    <% @delivery_methods.each do |dm| %>
+      <tr>
+        <td class="fw-bold"><%= dm.name %><div class="small text-secondary fw-normal"><%= dm.description %></div></td>
+        <td><%= { "branch" => "відділення", "courier" => "адреса", "pickup" => "самовивіз" }[dm.address_type] %></td>
+        <td><%= dm.estimate %></td>
+        <td><%= money(dm.price) %></td>
+        <td><%= dm.free_from ? money(dm.free_from) : "—" %></td>
+        <td><%= dm.active? ? "так" : "ні" %></td>
+        <td><%= link_to "Змінити", edit_admin_delivery_method_path(dm), class: "btn btn-sm btn-outline-primary" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

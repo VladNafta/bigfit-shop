@@ -1,0 +1,26 @@
+<% content_for :title, "Замовлення" %>
+<h1 class="h3 mb-3">Замовлення</h1>
+<div class="mb-3 d-flex flex-wrap gap-2">
+  <%= link_to "Усі", admin_orders_path, class: "btn btn-sm #{params[:status].blank? ? 'btn-primary' : 'btn-outline-primary'}" %>
+  <% Order::STATUS_NAMES.each do |key, name| %>
+    <%= link_to name, admin_orders_path(status: key), class: "btn btn-sm #{params[:status] == key ? 'btn-primary' : 'btn-outline-primary'}" %>
+  <% end %>
+</div>
+<div class="table-responsive">
+  <table class="table admin-table align-middle">
+    <thead><tr><th>Номер</th><th>Дата</th><th>Покупець</th><th>Доставка</th><th>Оплата</th><th>Статус</th><th class="text-end">Сума</th></tr></thead>
+    <tbody>
+      <% @orders.each do |order| %>
+        <tr>
+          <td><%= link_to order.number, admin_order_path(order), class: "fw-bold" %></td>
+          <td class="small"><%= l(order.created_at, format: :short) %></td>
+          <td><%= order.recipient_name %><div class="small text-secondary"><%= order.user.email_address %></div></td>
+          <td class="small"><%= order.delivery_method.name %><br><%= order.city %></td>
+          <td class="small"><%= order.payment_name %></td>
+          <td><%= order_status_badge(order) %></td>
+          <td class="text-end fw-bold"><%= money(order.total) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
