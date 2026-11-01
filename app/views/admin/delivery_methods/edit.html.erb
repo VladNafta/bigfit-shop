@@ -1,0 +1,16 @@
+<h1 class="h3 mb-3"><%= @delivery_method.name %></h1>
+<div class="panel" style="max-width: 640px">
+  <%= form_with model: [ :admin, @delivery_method ] do |f| %>
+    <%= render "shared/errors", object: @delivery_method %>
+    <div class="mb-3"><%= f.label :name, "Назва", class: "form-label" %><%= f.text_field :name, class: "form-control" %></div>
+    <div class="mb-3"><%= f.label :description, "Опис", class: "form-label" %><%= f.text_field :description, class: "form-control" %></div>
+    <div class="row">
+      <div class="col-md-4 mb-3"><%= f.label :price, "Ціна, ₴", class: "form-label" %><%= f.number_field :price, class: "form-control", min: 0 %></div>
+      <div class="col-md-4 mb-3"><%= f.label :free_from, "Безкоштовно від, ₴", class: "form-label" %><%= f.number_field :free_from, class: "form-control", min: 0 %></div>
+      <div class="col-md-4 mb-3"><%= f.label :estimate, "Термін", class: "form-label" %><%= f.text_field :estimate, class: "form-control" %></div>
+    </div>
+    <div class="form-check mb-3"><%= f.check_box :active, class: "form-check-input" %><%= f.label :active, "Доступний покупцям", class: "form-check-label" %></div>
+    <%= f.submit "Зберегти", class: "btn btn-primary" %>
+    <%= link_to "Скасувати", admin_delivery_methods_path, class: "btn btn-link" %>
+  <% end %>
+</div>

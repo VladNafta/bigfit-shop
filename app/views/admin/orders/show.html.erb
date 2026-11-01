@@ -1,0 +1,51 @@
+<% content_for :title, "Замовлення #{@order.number}" %>
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <h1 class="h3 mb-0">Замовлення <%= @order.number %></h1>
+  <%= form_with model: [ :admin, @order ], class: "d-flex gap-2" do |f| %>
+    <%= f.select :status, Order::STATUS_NAMES.invert, {}, class: "form-select" %>
+    <%= f.submit "Змінити статус", class: "btn btn-primary text-nowrap" %>
+  <% end %>
+</div>
+<div class="row g-4">
+  <div class="col-xl-8">
+    <table class="table admin-table align-middle">
+      <thead><tr><th>Товар</th><th>Розмір</th><th>Ціна</th><th>К-сть</th><th class="text-end">Сума</th></tr></thead>
+      <tbody>
+        <% @order.order_items.each do |item| %>
+          <tr><td><%= item.product_name %></td><td><%= item.size %></td><td><%= money(item.price) %></td><td><%= item.quantity %></td><td class="text-end"><%= money(item.subtotal) %></td></tr>
+        <% end %>
+        <tr><td colspan="4" class="text-end">Доставка (<%= @order.delivery_method.name %>)</td><td class="text-end"><%= money(@order.delivery_cost) %></td></tr>
+        <tr><td colspan="4" class="text-end fw-bold">Разом</td><td class="text-end fw-bold"><%= money(@order.total) %></td></tr>
+      </tbody>
+    </table>
+    <% if @order.payments.any? %>
+      <h2 class="h5 mt-4">Платежі</h2>
+      <table class="table admin-table align-middle">
+        <thead><tr><th>Час</th><th>Транзакція</th><th>Картка</th><th>Сума</th><th>Результат</th></tr></thead>
+        <tbody>
+          <% @order.payments.each do |p| %>
+            <tr>
+              <td class="small"><%= l(p.created_at, format: :short) %></td>
+              <td><code><%= p.transaction_id %></code></td>
+              <td><%= p.card_brand %> •••• <%= p.card_last4 %></td>
+              <td><%= money(p.amount) %></td>
+              <td><%= p.succeeded? ? tag.span("успішно", class: "badge bg-success") : tag.span("відмова: #{p.error_message}", class: "badge bg-danger") %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </div>
+  <div class="col-xl-4">
+    <div class="panel">
+      <p class="mb-1">Статус: <%= order_status_badge(@order) %></p>
+      <p class="mb-1">Оформлено: <%= l(@order.created_at, format: :long) %></p>
+      <p class="mb-3">Оплата: <%= @order.payment_name %><%= " (#{l(@order.paid_at, format: :short)})" if @order.paid_at %></p>
+      <h2 class="h6 fw-bold">Отримувач</h2>
+      <p class="mb-3"><%= @order.recipient_name %><br><%= @order.phone %><br><%= @order.user.email_address %></p>
+      <h2 class="h6 fw-bold">Доставка</h2>
+      <p class="mb-0"><%= @order.delivery_method.name %><br><%= @order.city %>, <%= @order.address %></p>
+      <% if @order.comment.present? %><h2 class="h6 fw-bold mt-3">Коментар</h2><p class="mb-0"><%= @order.comment %></p><% end %>
+    </div>
+  </div>
+</div>

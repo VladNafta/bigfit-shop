@@ -1,0 +1,16 @@
+np_branch:
+  name: Нова пошта — відділення
+  code: np_branch
+  price: 80
+  free_from: 2500
+  address_type: 0
+  estimate: 1–2 дні
+  position: 1
+
+pickup:
+  name: Самовивіз з магазину
+  code: pickup
+  price: 0
+  address_type: 2
+  estimate: сьогодні
+  position: 2

@@ -1,0 +1,55 @@
+<% content_for :title, "Замовлення #{@order.number}" %>
+<div class="container">
+  <div class="page-head">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb">
+      <li class="breadcrumb-item"><%= link_to "Мої замовлення", orders_path %></li>
+      <li class="breadcrumb-item active"><%= @order.number %></li>
+    </ol></nav>
+    <h1>Замовлення <%= @order.number %></h1>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="panel mb-4">
+        <div class="d-flex justify-content-between flex-wrap gap-2">
+          <div>Статус: <%= order_status_badge(@order) %></div>
+          <div class="text-secondary">Оформлено <%= l(@order.created_at, format: :long) %></div>
+        </div>
+        <% if @order.payable? %>
+          <div class="alert alert-warning mt-3 mb-0 d-flex justify-content-between align-items-center">
+            <span>Замовлення очікує оплати карткою.</span>
+            <%= link_to "Оплатити #{money(@order.total)}", new_order_payment_path(@order), class: "btn btn-accent" %>
+          </div>
+        <% end %>
+      </div>
+      <div class="panel">
+        <h2 class="h5">Товари</h2>
+        <table class="table align-middle mb-0">
+          <thead><tr><th>Товар</th><th>Розмір</th><th>Ціна</th><th>К-сть</th><th class="text-end">Сума</th></tr></thead>
+          <tbody>
+            <% @order.order_items.each do |item| %>
+              <tr>
+                <td><%= link_to item.product_name, product_path(item.product) %></td>
+                <td><%= item.size %></td>
+                <td><%= money(item.price) %></td>
+                <td><%= item.quantity %></td>
+                <td class="text-end"><%= money(item.subtotal) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="summary">
+        <h2 class="h5">Доставка</h2>
+        <p class="mb-1"><strong><%= @order.delivery_method.name %></strong></p>
+        <p class="small text-secondary"><%= @order.recipient_name %>, <%= @order.phone %><br><%= @order.city %>, <%= @order.address %></p>
+        <h2 class="h5">Оплата</h2>
+        <p class="small"><%= @order.payment_name %><% if @order.paid_at %> · оплачено <%= l(@order.paid_at, format: :short) %><% end %></p>
+        <div class="row-line"><span>Товари</span><span><%= money(@order.items_total) %></span></div>
+        <div class="row-line"><span>Доставка</span><span><%= @order.delivery_cost.zero? ? "безкоштовно" : money(@order.delivery_cost) %></span></div>
+        <div class="row-line total"><span>Разом</span><span><%= money(@order.total) %></span></div>
+      </div>
+    </div>
+  </div>
+</div>
