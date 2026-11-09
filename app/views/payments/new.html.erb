@@ -1,0 +1,57 @@
+<% content_for :title, "Оплата замовлення" %>
+<div class="container">
+  <div class="page-head"><h1>Оплата замовлення <%= @order.number %></h1></div>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="panel" data-controller="card">
+        <div class="card-preview mb-4">
+          <div class="d-flex justify-content-between"><span>BigFit Pay</span><span data-card-target="brand">VISA</span></div>
+          <div class="number" data-card-target="previewNumber">•••• •••• •••• ••••</div>
+          <div class="d-flex justify-content-between small">
+            <span data-card-target="previewHolder">ІМ'Я ВЛАСНИКА</span>
+            <span data-card-target="previewExpiry">ММ/РР</span>
+          </div>
+        </div>
+        <%= form_with scope: :card, url: order_payment_path(@order) do |f| %>
+          <div class="mb-3">
+            <%= f.label :number, "Номер картки", class: "form-label" %>
+            <%= f.text_field :number, class: "form-control form-control-lg", inputmode: "numeric", autocomplete: "cc-number",
+                             placeholder: "0000 0000 0000 0000", maxlength: 19, required: true,
+                             data: { card_target: "number", action: "input->card#formatNumber" } %>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <%= f.label :expiry, "Строк дії", class: "form-label" %>
+              <%= f.text_field :expiry, class: "form-control", placeholder: "ММ/РР", maxlength: 5, required: true,
+                               autocomplete: "cc-exp", data: { card_target: "expiry", action: "input->card#formatExpiry" } %>
+            </div>
+            <div class="col-6">
+              <%= f.label :cvv, "CVV", class: "form-label" %>
+              <%= f.password_field :cvv, class: "form-control", maxlength: 3, inputmode: "numeric", required: true,
+                                   autocomplete: "cc-csc" %>
+            </div>
+          </div>
+          <div class="mb-3">
+            <%= f.label :holder, "Власник картки", class: "form-label" %>
+            <%= f.text_field :holder, class: "form-control", placeholder: "IVAN PETRENKO", required: true,
+                             autocomplete: "cc-name", data: { card_target: "holder", action: "input->card#updateHolder" } %>
+          </div>
+          <%= f.submit "Сплатити #{money(@order.total)}", class: "btn btn-accent btn-lg w-100" %>
+        <% end %>
+        <p class="small text-secondary mt-3 mb-0">🔒 Дані картки передаються захищеним з'єднанням і не зберігаються в магазині — зберігаються лише останні 4 цифри.<br>
+          Тестовий режим: картка <code>4242 4242 4242 4242</code> — успішна оплата, <code>4000 0000 0000 0002</code> — відмова банку.</p>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="summary">
+        <h2 class="h5">До сплати</h2>
+        <div class="row-line"><span>Товари</span><span><%= money(@order.items_total) %></span></div>
+        <div class="row-line"><span>Доставка (<%= @order.delivery_method.name %>)</span><span><%= @order.delivery_cost.zero? ? "безкоштовно" : money(@order.delivery_cost) %></span></div>
+        <div class="row-line total"><span>Разом</span><span><%= money(@order.total) %></span></div>
+        <% if @order.payments.declined.any? %>
+          <div class="small text-danger mt-2">Невдалих спроб оплати: <%= @order.payments.declined.count %></div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
