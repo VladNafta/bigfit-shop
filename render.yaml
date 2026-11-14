@@ -1,0 +1,44 @@
+# Blueprint для розгортання інтернет-магазину BigFit на Render (https://render.com).
+# Описує все в одному файлі: базу даних PostgreSQL, веб-сервіс Rails,
+# змінні середовища та команду збирання, яка також заповнює базу початковими даними (db/seeds.rb).
+# Використання: Render Dashboard → New → Blueprint → вибрати репозиторій → Apply.
+
+databases:
+  - name: bigfit-db
+    databaseName: bigfit
+    user: bigfit
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "17"
+
+services:
+  - type: web
+    name: bigfit
+    runtime: ruby
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeploy: true
+    # Збирання: залежності → CSS/JS → міграції → seed-дані (seeds ідемпотентні,
+    # тому повторні деплої не створюють дублікатів)
+    buildCommand: >-
+      bundle install &&
+      bundle exec rails assets:precompile &&
+      bundle exec rails assets:clean &&
+      bundle exec rails db:migrate &&
+      bundle exec rails db:seed
+    startCommand: bundle exec puma -C config/puma.rb
+    healthCheckPath: /up
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bigfit-db
+          property: connectionString
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_LOG_LEVEL
+        value: info
+      - key: RAILS_MAX_THREADS
+        value: "5"
