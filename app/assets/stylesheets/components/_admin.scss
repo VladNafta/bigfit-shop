@@ -30,3 +30,6 @@
   td { vertical-align: middle; }
   img.mini { width: 48px; height: 48px; object-fit: contain; background: $bf-sand; border-radius: .5rem; }
 }
+
+// Номери замовлень і дати не переносимо
+.admin-table td:first-child, .admin-table .text-end { white-space: nowrap; }

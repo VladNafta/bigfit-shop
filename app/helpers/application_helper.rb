@@ -1,7 +1,7 @@
 module ApplicationHelper
-  # Ціна у гривнях: 1 299 ₴
+  # Ціна у гривнях: 1 299 ₴ (нерозривні пробіли, щоб сума не переносилась)
   def money(amount)
-    number_to_currency(amount, unit: "₴", format: "%n %u", precision: 0, delimiter: " ")
+    number_to_currency(amount, unit: "₴", format: "%n\u00A0%u", precision: 0, delimiter: "\u00A0")
   end
 
   # Зображення товару: завантажене фото або ілюстрація з каталогу assets

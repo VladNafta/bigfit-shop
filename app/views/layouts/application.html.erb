@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk">
   <head>
-    <title><%= content_for?(:title) ? "#{yield(:title)} — BigFit" : "BigFit — одяг та взуття великих розмірів" %></title>
+    <title><%= content_for?(:title) ? safe_join([ yield(:title), " — BigFit" ]) : "BigFit — одяг та взуття великих розмірів" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Інтернет-магазин одягу та взуття великих розмірів BigFit: розміри 52–68 (2XL–10XL), взуття 41–50.">
     <%= csrf_meta_tags %>
