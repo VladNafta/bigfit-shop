@@ -1,20 +1,24 @@
 # PostgreSQL. У розробці база працює в Docker-контейнері (docker-compose.yml),
-# на Render підключення задається змінною DATABASE_URL.
+# на Render підключення задається лише змінною DATABASE_URL.
 default: &default
   adapter: postgresql
   encoding: unicode
   max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+# Параметри локального контейнера (порт 5433, щоб не конфліктувати з іншим PostgreSQL)
+local: &local
+  <<: *default
   host: <%= ENV.fetch("DB_HOST", "localhost") %>
   port: <%= ENV.fetch("DB_PORT", 5433) %>
   username: <%= ENV.fetch("DB_USER", "bigfit") %>
   password: <%= ENV.fetch("DB_PASSWORD", "bigfit") %>
 
 development:
-  <<: *default
+  <<: *local
   database: bigfit_development
 
 test:
-  <<: *default
+  <<: *local
   database: bigfit_test
 
 production:
