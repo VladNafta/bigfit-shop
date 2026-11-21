@@ -21,12 +21,54 @@ Ruby 3.4, Ruby on Rails 8.1, PostgreSQL 17 (Docker), Hotwire (Turbo + Stimulus),
 
 ## Локальний запуск
 
+### Що потрібно встановити
+
+- [Ruby 3.4](https://rubyinstaller.org/) (на Windows — Ruby+Devkit, після встановлення виконати `ridk install 3`, щоб зібралися нативні геми);
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) — має бути запущений;
+- Git.
+
+> На Windows клонуйте проєкт у папку **без кирилиці** в шляху (наприклад, `C:\Projects\bigfit-shop`), інакше Ruby не запуститься.
+
+### Перший запуск
+
 ```bash
-docker compose up -d          # PostgreSQL у контейнері (порт 5433)
-bundle install
-bin/rails db:prepare          # створення БД, міграції, seed-дані
-bin/dev                       # сервер + компіляція SCSS → http://localhost:3000
+git clone https://github.com/VladNafta/bigfit-shop.git
+cd bigfit-shop
+
+docker compose up -d          # PostgreSQL 17 у контейнері на порту 5433
+bundle install                # встановлення гемів
+bin/rails db:prepare          # створення БД, міграції та seed-дані
+bin/rails dartsass:build      # компіляція SCSS у CSS
+bin/rails server              # → http://localhost:3000
 ```
+
+На Windows (PowerShell) команди `bin/rails` запускаються через `ruby`: `ruby bin/rails db:prepare`, `ruby bin/rails server` і т. д.
+
+Замість двох останніх команд можна запустити `bin/dev` — він стартує сервер і одночасно стежить за змінами в SCSS (потрібен гем `foreman`, встановлюється автоматично).
+
+### Наступні запуски
+
+```bash
+docker compose up -d
+bin/rails server
+```
+
+### Корисні команди
+
+| Команда | Що робить |
+|---------|-----------|
+| `bin/rails server -p 3005` | запуск на іншому порту, якщо 3000 зайнятий |
+| `bin/rails db:seed` | повторне заповнення бази тестовими даними (дублікати не створюються) |
+| `bin/rails db:reset` | видалити й заново створити базу з seed-даними |
+| `bin/rails console` | консоль Rails для роботи з моделями |
+| `bin/rails routes` | список маршрутів |
+| `docker compose ps` | стан контейнера з базою |
+| `docker compose down` | зупинити базу (дані зберігаються у volume) |
+| `docker compose down -v` | зупинити базу і видалити всі дані |
+
+Параметри підключення до бази за замовчуванням: `localhost:5433`, користувач `bigfit`, пароль `bigfit`. Їх можна змінити змінними середовища `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`.
+
+### Тестові дані
 
 Тестові облікові записи після `db:seed`:
 
@@ -39,8 +81,12 @@ bin/dev                       # сервер + компіляція SCSS → htt
 
 ## Тести
 
+Тести використовують окрему базу `bigfit_test` у тому ж контейнері, тому перед запуском має працювати `docker compose up -d`.
+
 ```bash
-bin/rails test
+bin/rails test                               # усі тести (60)
+bin/rails test test/models                   # лише модульні тести моделей
+bin/rails test test/integration/shopping_test.rb   # один файл
 ```
 
 ## Деплой на Render
