@@ -7,14 +7,14 @@
   <% end %>
 </div>
 <div class="row g-4">
-  <div class="col-xl-8">
+  <div class="col-xxl-8">
     <table class="table admin-table align-middle">
       <thead><tr><th>Товар</th><th>Розмір</th><th>Ціна</th><th>К-сть</th><th class="text-end">Сума</th></tr></thead>
       <tbody>
         <% @order.order_items.each do |item| %>
-          <tr><td><%= item.product_name %></td><td><%= item.size %></td><td><%= money(item.price) %></td><td><%= item.quantity %></td><td class="text-end"><%= money(item.subtotal) %></td></tr>
+          <tr><td><%= item.product_name %></td><td><%= item.size %></td><td><%= money(item.price) %></td><td><%= item.quantity %></td><td class="text-end text-nowrap"><%= money(item.subtotal) %></td></tr>
         <% end %>
-        <tr><td colspan="4" class="text-end">Доставка (<%= @order.delivery_method.name %>)</td><td class="text-end"><%= money(@order.delivery_cost) %></td></tr>
+        <tr><td colspan="4" class="text-end">Доставка (<%= @order.delivery_method.name %>)</td><td class="text-end text-nowrap"><%= money(@order.delivery_cost) %></td></tr>
         <tr><td colspan="4" class="text-end fw-bold">Разом</td><td class="text-end fw-bold"><%= money(@order.total) %></td></tr>
       </tbody>
     </table>
@@ -27,16 +27,16 @@
             <tr>
               <td class="small"><%= l(p.created_at, format: :short) %></td>
               <td><code><%= p.transaction_id %></code></td>
-              <td><%= p.card_brand %> •••• <%= p.card_last4 %></td>
+              <td class="text-nowrap"><%= p.card_brand %> •••• <%= p.card_last4 %></td>
               <td><%= money(p.amount) %></td>
-              <td><%= p.succeeded? ? tag.span("успішно", class: "badge bg-success") : tag.span("відмова: #{p.error_message}", class: "badge bg-danger") %></td>
+              <td><% if p.succeeded? %><span class="badge bg-success">успішно</span><% else %><span class="badge bg-danger">відмова</span><div class="small text-secondary"><%= p.error_message %></div><% end %></td>
             </tr>
           <% end %>
         </tbody>
       </table>
     <% end %>
   </div>
-  <div class="col-xl-4">
+  <div class="col-xxl-4">
     <div class="panel">
       <p class="mb-1">Статус: <%= order_status_badge(@order) %></p>
       <p class="mb-1">Оформлено: <%= l(@order.created_at, format: :long) %></p>

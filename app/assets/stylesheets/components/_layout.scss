@@ -25,6 +25,7 @@
 
   .nav-link {
     font-weight: 600;
+    white-space: nowrap;
     color: $bf-ink;
     &:hover, &.active { color: $bf-plum; }
   }
@@ -33,7 +34,7 @@
     border-radius: 2rem;
     background: $bf-cream;
     border-color: transparent;
-    min-width: 260px;
+    min-width: 190px;
   }
 }
 
