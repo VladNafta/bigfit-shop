@@ -29,7 +29,7 @@
 
       <%= form_with url: cart_items_path, class: "panel mb-3" do |f| %>
         <div class="d-flex justify-content-between">
-          <span class="fw-bold">Оберіть розмір</span>
+          <span class="fw-bold"><%= @product.category.cars? ? "Кількість місць" : "Оберіть розмір" %></span>
           <% unless @product.category.cars? %>
             <%= link_to "Таблиця розмірів", size_guide_path(anchor: @product.category.shoes? ? "shoes" : "clothing"), class: "small" %>
           <% end %>

@@ -16,7 +16,8 @@ categories = [
   { slug: "outerwear", name: "Верхній одяг",         kind: :clothing, image_name: "outerwear.svg" },
   { slug: "sneakers",  name: "Кросівки",             kind: :shoes,    image_name: "sneakers.svg" },
   { slug: "boots",     name: "Черевики",             kind: :shoes,    image_name: "boots.svg" },
-  { slug: "shoes",     name: "Туфлі та лофери",      kind: :shoes,    image_name: "shoes.svg" }
+  { slug: "shoes",     name: "Туфлі та лофери",      kind: :shoes,    image_name: "shoes.svg" },
+  { slug: "cars",      name: "Автомобілі",           kind: :cars,     image_name: "cars.svg" }
 ]
 categories.each_with_index do |attrs, i|
   Category.find_or_initialize_by(slug: attrs[:slug]).update!(attrs.merge(position: i + 1))
@@ -39,6 +40,7 @@ cat = Category.all.index_by(&:slug)
 CLOTHING = %w[52 54 56 58 60 62 64 66 68]
 WOMEN_SHOES = %w[41 42 43 44]
 MEN_SHOES = %w[44 45 46 47 48 49 50]
+CAR_SEATS = [ "5 місць", "7 місць" ]
 
 # Залишки генеруються детерміновано, щоб при повторному запуску не «стрибали»
 def stock_for(slug, size)
@@ -97,21 +99,26 @@ products = [
   [ "Лофери шкіряні", "loafer-leather-cognac.svg", "shoes", :men, "Gentleman Plus", 2490, nil, "коньячний", "натуральна шкіра",
     "Лофери з м'якої шкіри для широкої стопи. Підходять до костюма і до джинсів." ],
   [ "Мокасини замшеві", "loafer-suede-grey.svg", "shoes", :women, "StepWide", 1890, 2290, "сірий", "натуральна замша",
-    "Легкі мокасини з гнучкою підошвою, повнота H." ]
+    "Легкі мокасини з гнучкою підошвою, повнота H." ],
+  [ "Позашляховик Titan XL", "car-suv-graphite.svg", "cars", :unisex, "Titan Motors", 1890000, nil, "графітовий", "сталевий кузов, шкіряний салон",
+    "Повнорозмірний колісний позашляховик із просторим салоном: широкі сидіння з електрорегулюванням, великий кут відкриття дверей і низький поріг — зручно сідати й виходити. Повний привід, дизель 3,0 л, автомат." ]
 ]
 
 products.each do |name, image, cat_slug, gender, brand, price, old_price, color, material, description|
   product = Product.find_or_initialize_by(image_name: image)
   product.update!(name:, category: cat[cat_slug], gender:, brand:, price:, old_price:, color:, material:,
                   description:, active: true)
-  sizes = if cat[cat_slug].shoes?
+  sizes = if cat[cat_slug].cars?
+    CAR_SEATS
+  elsif cat[cat_slug].shoes?
     gender == :women ? WOMEN_SHOES : MEN_SHOES
   else
     CLOTHING
   end
   sizes.each_with_index do |size, i|
     ps = product.product_sizes.find_or_initialize_by(size: size)
-    ps.update!(position: i, stock: ps.new_record? ? stock_for(product.slug, size) : ps.stock)
+    start_stock = cat[cat_slug].cars? ? 3 : stock_for(product.slug, size)
+    ps.update!(position: i, stock: ps.new_record? ? start_stock : ps.stock)
   end
 end
 
