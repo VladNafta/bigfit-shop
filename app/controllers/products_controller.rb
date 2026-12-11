@@ -14,7 +14,7 @@ class ProductsController < ApplicationController
     scope = Product.active.includes(:category, :product_sizes)
     scope = scope.search(params[:q]) if params[:q].present?
     scope = scope.where(gender: [ params[:gender], "unisex" ]) if params[:gender].in?(%w[women men])
-    scope = scope.joins(:category).where(categories: { kind: params[:kind] }) if params[:kind].in?(%w[clothing shoes])
+    scope = scope.joins(:category).where(categories: { kind: params[:kind] }) if params[:kind].in?(Category.kinds.keys)
     if params[:category].present?
       @category = Category.find_by(slug: params[:category])
       scope = scope.where(category: @category) if @category
@@ -46,7 +46,7 @@ class ProductsController < ApplicationController
     # Розміри для фільтра: одяг (52–72) або взуття (44–50)
     def filter_sizes
       sizes = ProductSize.joins(product: :category).where(products: { active: true })
-      sizes = sizes.where(categories: { kind: params[:kind] }) if params[:kind].in?(%w[clothing shoes])
+      sizes = sizes.where(categories: { kind: params[:kind] }) if params[:kind].in?(Category.kinds.keys)
       sizes.distinct.pluck(:size).sort_by { |s| [ s.to_i, s ] }
     end
 end
