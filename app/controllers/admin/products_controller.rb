@@ -54,7 +54,7 @@ module Admin
       end
 
       def product_params
-        params.expect(product: [ :name, :brand, :category_id, :gender, :price, :old_price, :color, :material,
+        params.expect(product: [ :name, :brand, :category_id, :gender, :drive_type, :price, :old_price, :color, :material,
                                  :description, :image, :active,
                                  product_sizes_attributes: [ [ :id, :size, :stock, :position, :_destroy ] ] ])
       end

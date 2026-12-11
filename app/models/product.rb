@@ -12,6 +12,12 @@ class Product < ApplicationRecord
 
   GENDER_NAMES = { "women" => "Жінкам", "men" => "Чоловікам", "unisex" => "Унісекс" }.freeze
 
+  # Тип ходу автомобіля
+  enum :drive_type, { wheels: 0, tracks: 1 }, prefix: :drive
+  DRIVE_TYPE_NAMES = { "wheels" => "На колесах", "tracks" => "На гусениці" }.freeze
+
+  def drive_type_name = DRIVE_TYPE_NAMES[drive_type]
+
   validates :name, presence: true, length: { maximum: 120 }
   validates :slug, presence: true, uniqueness: true, format: { with: /\A[a-z0-9-]+\z/ }
   validates :price, numericality: { greater_than: 0 }

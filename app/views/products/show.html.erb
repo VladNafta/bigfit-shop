@@ -49,6 +49,9 @@
 
       <dl class="row spec-list mb-3">
         <dt class="col-5">Категорія</dt><dd class="col-7"><%= @product.category.name %></dd>
+        <% if @product.drive_type.present? %>
+          <dt class="col-5">Тип ходу</dt><dd class="col-7"><%= @product.drive_type_name %></dd>
+        <% end %>
         <dt class="col-5">Колір</dt><dd class="col-7"><%= @product.color %></dd>
         <dt class="col-5">Склад</dt><dd class="col-7"><%= @product.material %></dd>
         <dt class="col-5">Артикул</dt><dd class="col-7">BF-<%= @product.id.to_s.rjust(5, "0") %></dd>

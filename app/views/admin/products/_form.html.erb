@@ -20,6 +20,10 @@
             <%= f.label :gender, "Для кого", class: "form-label" %>
             <%= f.select :gender, Product::GENDER_NAMES.invert, {}, class: "form-select" %>
           </div>
+          <div class="col-md-6">
+            <%= f.label :drive_type, "Тип ходу (для автомобілів)", class: "form-label" %>
+            <%= f.select :drive_type, Product::DRIVE_TYPE_NAMES.invert, { include_blank: "—" }, class: "form-select" %>
+          </div>
           <div class="col-md-3">
             <%= f.label :price, "Ціна, ₴", class: "form-label" %>
             <%= f.number_field :price, class: "form-control", step: 1, min: 1, required: true %>
