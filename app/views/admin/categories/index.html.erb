@@ -11,7 +11,7 @@
         <td><%= category.position %></td>
         <td class="fw-bold"><%= category.name %></td>
         <td><code><%= category.slug %></code></td>
-        <td><%= category.shoes? ? "Взуття" : "Одяг" %></td>
+        <td><%= category.kind_name %></td>
         <td><%= category.products_count %></td>
         <td class="text-nowrap">
           <%= link_to "Змінити", edit_admin_category_path(category), class: "btn btn-sm btn-outline-primary" %>

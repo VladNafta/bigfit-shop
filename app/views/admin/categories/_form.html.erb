@@ -12,7 +12,7 @@
     <div class="row">
       <div class="col-md-6 mb-3">
         <%= f.label :kind, "Тип", class: "form-label" %>
-        <%= f.select :kind, [ [ "Одяг", "clothing" ], [ "Взуття", "shoes" ] ], {}, class: "form-select" %>
+        <%= f.select :kind, Category::KIND_NAMES.invert.to_a, {}, class: "form-select" %>
       </div>
       <div class="col-md-6 mb-3">
         <%= f.label :position, "Порядок у меню", class: "form-label" %>

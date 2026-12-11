@@ -17,7 +17,7 @@
                      class: "form-select", data: { action: "autosubmit#submit" } %>
 
         <h6>Тип</h6>
-        <%= f.select :kind, [ [ "Одяг і взуття", "" ], [ "Одяг", "clothing" ], [ "Взуття", "shoes" ] ], { selected: params[:kind] },
+        <%= f.select :kind, [ [ "Усі типи", "" ] ] + Category::KIND_NAMES.invert.to_a, { selected: params[:kind] },
                      class: "form-select", data: { action: "autosubmit#submit" } %>
 
         <h6>Категорія</h6>
